@@ -1,0 +1,5 @@
+phase,zero,pole,quarter_numerator_rotation_fixes_zero
+1,0/(1),(1)/0,True
+1j,0/(1j),(1j)/0,True
+-1,0/(-1),(-1)/0,True
+(-0-1j),0/((-0-1j)),((-0-1j))/0,True

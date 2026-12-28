@@ -1,0 +1,10 @@
+{
+  "settings": 37,
+  "proper_fraction_checks": 7589,
+  "local_swap_mismatches": 3352,
+  "anchor_checks": 1332,
+  "local_anchor_swap_mismatches": 186,
+  "symmetric_max_residual": 0,
+  "prior_axis_contacts": 14,
+  "errors": 0
+}

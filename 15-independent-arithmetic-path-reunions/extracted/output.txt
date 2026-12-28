@@ -1,0 +1,40 @@
+O-A 0 finished
+O-A 1 finished
+O-A 2 finished
+O-B 0 finished
+O-B 1 finished
+O-B 2 finished
+A-B 0 finished
+A-B 1 finished
+A-B 2 finished
+{
+  "signed_operands": 186,
+  "positive_magnitudes": 93,
+  "operations": [
+    "add",
+    "subtract",
+    "multiply",
+    "raw_divide",
+    "true_divide",
+    "loop",
+    "true_loop"
+  ],
+  "layer_pairs": 3,
+  "beta_values": [
+    0,
+    1,
+    2
+  ],
+  "expression_layer_operation_settings": 2179548,
+  "identical": 223356,
+  "shared_interval_only": 0,
+  "isolated_interior": 222278,
+  "endpoint_only": 490796,
+  "never": 1243118,
+  "different_trajectories_same_endpoint": 169660,
+  "interior_despite_distinct_endpoints": 222278,
+  "different_quotient_routes": 396180,
+  "numerical_zero_crossings": 157356,
+  "different_oriented_zero": 140864,
+  "js_spotchecks": 2113
+}

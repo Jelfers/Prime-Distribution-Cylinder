@@ -1,0 +1,9 @@
+quotient_sign,phase_sign,antipodal_factor,zero,unit,pole
+1,1,1,Z-,q+1 phase+i,P+
+1,1,-1,Z+,q+1 phase-i,P-
+1,-1,1,Z-,q+1 phase-i,P+
+1,-1,-1,Z+,q+1 phase+i,P-
+-1,1,1,Z-,q-1 phase+i,P-
+-1,1,-1,Z+,q-1 phase-i,P+
+-1,-1,1,Z-,q-1 phase-i,P-
+-1,-1,-1,Z+,q-1 phase+i,P+

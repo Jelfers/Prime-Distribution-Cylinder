@@ -1,0 +1,18 @@
+{
+  "samples_per_circle": 100001,
+  "zero_plane": "Z=X",
+  "zero_disk_y_center": 1,
+  "pole_plane": "Z=-X",
+  "pole_disk_y_center": -1,
+  "disk_radius": 1.4142135623730951,
+  "pole_crossings_through_zero_plane": [
+    0.41421356237309515,
+    -2.414213562373095
+  ],
+  "inside_zero_disk": [
+    true,
+    false
+  ],
+  "absolute_linking_number": 1,
+  "errors": 0
+}

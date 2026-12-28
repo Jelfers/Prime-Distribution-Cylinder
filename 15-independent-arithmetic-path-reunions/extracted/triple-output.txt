@@ -1,0 +1,6 @@
+{
+  "cases": 210000,
+  "interior_triple_cases": 29245,
+  "interior_despite_distinct_endpoints": 29245,
+  "errors": 0
+}

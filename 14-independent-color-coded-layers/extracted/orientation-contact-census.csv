@@ -1,0 +1,10 @@
+pair,beta,upper_rational_cases,base_same_lane,rational_any_phase_contact,rational_extra_contacts_different_lane,rational_full_branch_sets_equal,angular_same_lane,angular_antipodal_contacts_different_lane
+O-A,0,11230,24,25,1,25,24,0
+O-A,1,11230,24,24,0,24,24,0
+O-A,2,11230,24,24,0,24,24,0
+O-B,0,11230,24,25,1,25,24,0
+O-B,1,11230,24,24,0,24,24,0
+O-B,2,11230,24,24,0,24,24,0
+A-B,0,11230,6367,6409,42,6409,6367,42
+A-B,1,11230,6367,6367,0,6367,6367,0
+A-B,2,11230,6367,6367,0,6367,6367,0

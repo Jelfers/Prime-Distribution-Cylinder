@@ -1,0 +1,6 @@
+{
+  "integer_operand_max": 64,
+  "exact_cases": 184320,
+  "rational_height_only": true,
+  "errors": 0
+}

@@ -1,0 +1,1 @@
+PASS: 36 region/sign/sample combinations; all layers, 7 operations, fractions/imaginary input, formal boundaries, click inspection. Mock DOM/canvas only; no visual browser inspection.

@@ -1,0 +1,50 @@
+[
+  {
+    "bound": 8,
+    "positive_value_samples": 43,
+    "distinct_generated_zero_phases": 144,
+    "distinct_same_phase_zero_outputs": 44,
+    "max_phase_gap_degrees": 14.250032697803599,
+    "original_real_zeros": 2
+  },
+  {
+    "bound": 16,
+    "positive_value_samples": 159,
+    "distinct_generated_zero_phases": 528,
+    "distinct_same_phase_zero_outputs": 160,
+    "max_phase_gap_degrees": 7.15266874999472,
+    "original_real_zeros": 2
+  },
+  {
+    "bound": 32,
+    "positive_value_samples": 647,
+    "distinct_generated_zero_phases": 2144,
+    "distinct_same_phase_zero_outputs": 648,
+    "max_phase_gap_degrees": 3.579821216492139,
+    "original_real_zeros": 2
+  },
+  {
+    "bound": 64,
+    "positive_value_samples": 2519,
+    "distinct_generated_zero_phases": 8380,
+    "distinct_same_phase_zero_outputs": 2520,
+    "max_phase_gap_degrees": 1.7903474204221688,
+    "original_real_zeros": 2
+  },
+  {
+    "bound": 128,
+    "positive_value_samples": 10043,
+    "distinct_generated_zero_phases": 33432,
+    "distinct_same_phase_zero_outputs": 10044,
+    "max_phase_gap_degrees": 0.8952283417211061,
+    "original_real_zeros": 2
+  },
+  {
+    "bound": 256,
+    "positive_value_samples": 39895,
+    "distinct_generated_zero_phases": 132936,
+    "distinct_same_phase_zero_outputs": 39896,
+    "max_phase_gap_degrees": 0.4476210007370798,
+    "original_real_zeros": 2
+  }
+]

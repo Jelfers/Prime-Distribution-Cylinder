@@ -1,0 +1,26 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const html=fs.readFileSync('PDC-all-fraction-comparison.html','utf8');
+const src=html.match(/<script>([\s\S]*?)<\/script>/)[1];
+const ctx=new Proxy({}, {get(o,k){return k in o?o[k]:(()=>{});},set(o,k,v){o[k]=v;return true;}});
+class E{constructor(){this.value='';this.style={};this.events={};this.hidden=false;this.textContent='';this.disabled=false;}getBoundingClientRect(){return {width:460,left:0,top:0}}getContext(){return ctx}addEventListener(k,f){this.events[k]=f;}fire(k){this.events[k]({preventDefault(){},clientX:60,clientY:60});}}
+const elements={};for(const m of html.matchAll(/id="pdc-all-([^"]+)"/g))elements[m[1]]=new E();
+const root=new E();root.querySelector=(id)=>{const e=elements[id.replace('#pdc-all-','')];assert(e,id);return e;};
+const init={stage:'flat',layout:'center',opt:'1',source:'both',method:'surface',range:'0,1',K:'32',D:'12',rotate:'30',M:'23',query:'3/5'};
+for(const [k,v] of Object.entries(init))elements[k].value=v;
+const env={document:{getElementById:()=>root},window:{devicePixelRatio:1},getComputedStyle:()=>({color:'#444444'}),requestAnimationFrame:fn=>fn(),ResizeObserver:class{observe(){}},console};
+vm.runInNewContext(src,env);
+assert.match(elements.summary.textContent,/distinct positive values/);
+const change=(k,v)=>{elements[k].value=v;elements[k].fire(k==='rotate'?'input':'change');};
+change('stage','full');change('layout','split');change('method','anchor');
+assert.match(elements['axis-text'].textContent,/14 exact axis contacts/);
+elements['axis-button'].fire('click');assert.match(elements.detail.textContent,/43\/66.*radius 0\.00000000/);
+elements.query.value='-43/66';elements.lookup.fire('submit');assert.match(elements.detail.textContent,/−43\/66.*radius 0\.00000000/);
+change('opt','3');assert(elements.axis.hidden);
+change('opt','4');assert(elements.axis.hidden);
+change('opt','1');change('stage','long');change('method','track');assert.match(elements.summary.textContent,/strictly inside/);
+change('range','0,12');change('D','24');change('rotate','90');assert.match(elements.summary.textContent,/negative equivalents included/);
+change('layout','gates');change('method','anchor');change('source','reciprocal');assert(elements.opt.disabled);
+change('stage','flat');assert(elements.method.disabled&&elements['end-panel'].hidden);
+change('layout','baseline');assert(elements.source.disabled);
+elements.query.value='1/0';elements.lookup.fire('submit');assert(elements.error.textContent);
+console.log('UI logic checks passed: initialization, controls, geometry switching, exact axis probes, signed lookup, invalid input.');

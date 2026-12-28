@@ -1,0 +1,5 @@
+first,second,shared_boundary,zero_distance,pole_distance,intersection_count
+negative original,positive original,zero,0.0,2.0,1
+negative original,positive antipodal,pole,2.0,1.7319121124709866e-16,1
+negative antipodal,positive original,pole,2.0,1.7319121124709866e-16,1
+negative antipodal,positive antipodal,zero,0.0,2.0,1

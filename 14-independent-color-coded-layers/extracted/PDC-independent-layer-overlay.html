@@ -1,0 +1,182 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PDC · Independent layers</title><style>
+:root{color-scheme:dark;--bg:#101722;--panel:#192432;--line:#34455a;--txt:#eaf1fa;--mut:#b4c5d9}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 system-ui,sans-serif}main{max-width:1200px;margin:auto;padding:18px}h1{font-size:26px;margin:0}h2{font-size:17px;margin:0 0 6px}p{color:var(--mut);margin:5px 0 14px}section{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:14px;margin:12px 0;min-width:0}.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:10px}label{display:grid;gap:5px;font-size:12px;color:var(--mut)}select,input{background:#101722;border:1px solid var(--line);border-radius:7px;padding:7px;color:var(--txt);width:100%;min-width:0;font:inherit}input[type=checkbox]{width:16px;height:16px;margin:0;accent-color:#78caff}input[type=range]{padding:0;accent-color:#78caff}.checks{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0 14px}.checks label{display:flex;align-items:center;gap:6px;font-size:13px}.legend{display:grid;gap:9px;margin:12px 0}.legend-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 13px;font-size:11px}.legend-row strong{min-width:100px;font-size:13px}.sw{width:14px;height:14px;display:inline-block;border-radius:50%;vertical-align:middle;margin-right:4px}.plots{display:grid;grid-template-columns:1fr 1fr;gap:12px}.plots section{margin:0}.wide{grid-column:1/-1}canvas{display:block;width:100%;height:560px;touch-action:pan-y}.small{height:270px}.stats{font-size:13px;color:#eaf1fa;font-variant-numeric:tabular-nums;white-space:pre-line;margin:10px 0}.boundaries{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.fiber{border:1px solid var(--line);border-radius:8px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}.fiber strong{font-size:14px}.fiber span{font-size:12px;color:var(--mut)}.error{color:#ffafad}button{background:#34455a;color:var(--txt);border:0;border-radius:8px;padding:7px 12px;font:inherit}table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}td,th{padding:7px 5px;text-align:left;border-bottom:1px solid var(--line)}.scroll{overflow-x:auto}.inspect{min-height:2.5em;color:var(--mut);font-size:13px;white-space:pre-line}@media(max-width:760px){main{padding:12px}.plots{grid-template-columns:1fr}.wide{grid-column:auto}canvas{height:490px}.small{height:260px}.boundaries{grid-template-columns:1fr}}
+</style></head><body><main>
+<h1>Prime Distribution Cylinder · Independent layers</h1><p>Separate rules, shared coordinates. Toggle the blue original and the amber/violet prime-boundary experiments. The underlying quotient and the layer identity are never merged.</p>
+<section><h2>Layers</h2><div class="checks"><label><input type="checkbox" id="original" checked> Original · primes centered</label><label><input type="checkbox" id="alternative_1" checked> Alternative 1 · 2, 3 left</label><label><input type="checkbox" id="alternative_2"> Alternative 2 · primes alternate</label></div>
+<div class="legend" id="legend"></div>
+<div class="controls"><label>Maximum magnitude / reciprocal scale <strong id="limitLabel">23</strong><input id="limit" type="range" min="8" max="70" value="23"></label><label>Sign<select id="sign"><option value="positive">Positive only</option><option value="both" selected>Both signs</option><option value="negative">Negative only</option></select></label><label>Region<select id="region"><option value="upper">Magnitudes ≥ 1</option><option value="lower">Reciprocal magnitudes ≤ 1</option><option value="both" selected>Both regions</option></select></label><label>Samples per unit interval<select id="steps"><option value="1">Integers only</option><option value="2" selected>Halves</option><option value="4">Quarters</option><option value="8">Eighths</option></select></label><label>Subunit comparison<select id="lower"><option value="reciprocal">Reciprocal lanes (experimental)</option><option value="center">Centered subunit (control)</option></select></label><label>Cylinder azimuth<input type="range" id="az" min="-180" max="180" value="32"></label><label>Cylinder elevation<input type="range" id="el" min="-70" max="70" value="18"></label></div>
+<div class="checks" style="margin-top:14px"><label><input type="checkbox" id="primes" checked> Primes</label><label><input type="checkbox" id="composites" checked> Composites</label><label><input type="checkbox" id="fractions" checked> Fractions</label><label><input type="checkbox" id="contacts" checked> Exact shared locations</label><label><input type="checkbox" id="traces" checked> Interpolation traces</label><label><input type="checkbox" id="labels" checked> Labels</label></div><div id="stats" class="stats" aria-live="polite"></div><p>Subunit values are displayed with an expanded height coordinate, 2 − 1/|q|, so reciprocals are legible. This monotone re-spacing is for inspection, not a statement of physical distance. Negative flat lanes are inverted; the negative half-cylinder is antipodal. Lines are interpolation guides, not arithmetic operations.</p></section>
+<div class="plots"><section><h2>Flat plane overlay</h2><canvas id="flat" aria-label="Flat signed number placement"></canvas><div id="flatInspect" class="inspect">Click near a point to inspect its value and layer.</div></section><section><h2>Half-cylinder overlay</h2><canvas id="cylinder" aria-label="Rotatable upright cylinder"></canvas><div id="cylInspect" class="inspect">Click a point to inspect its actual coordinates. Apparent screen crossings are not automatically contacts.</div></section>
+<section class="wide"><h2>Zero and pole orientations</h2><p>These are shared formal boundary representatives in the ordered-pair extension, displayed separately from the cylinder. Ordinary division by zero remains undefined. 0/0 has no normalized representative.</p><div class="boundaries" id="boundaries"></div></section>
+<section class="wide"><h2>Arithmetic paths in each independent layer</h2><p>Same inputs, same quotient arithmetic; the chosen orientation lift is computed separately using each layer’s inherited rules. The orientation chart is a phase projection, not a physical lane intersection.</p><div class="controls"><label>Starting value A<input id="a" value="7"></label><label>Operand B<input id="b" value="4"></label><label>Operation<select id="op"><option value="multiply">Multiply</option><option value="true_divide">True divide</option><option value="raw_divide">Raw pair division</option><option value="add">Add</option><option value="subtract">Subtract</option><option value="true_loop">True divide → multiply</option><option value="loop">Raw divide → multiply</option></select></label><label>Orientation map<select id="map"><option value="rational">Rational</option><option value="angular">Angular</option></select></label><label>Lane coupling<select id="beta"><option value="0">Raw</option><option value="1" selected>Damped</option><option value="2">Strongly damped</option></select></label><label>Strand<select id="branch"><option value="1">+</option><option value="-1">−</option></select></label><label>Path progress <strong id="tLabel">100%</strong><input type="range" id="t" min="0" max="1" step=".005" value="1"></label></div><canvas id="phase" class="small" aria-label="Overlay of unwrapped arithmetic phase trajectories"></canvas><div class="scroll" id="arithmetic"></div><p>The arithmetic panel always uses the inherited reciprocal lane lift, regardless of the subunit comparison display above. A zero-phase correction is a proposed comparison, not automatic transfer between layers.</p></section></div>
+</main>
+<script>
+/* Independent arithmetic connecting paths. Positive-scale ordered-pair geometry. */
+const PDCPaths=(()=>{
+ const PI=Math.PI,TAU=2*PI,max=100000;
+ const prime=new Uint8Array(max+2);prime.fill(1,2);
+ for(let p=2;p*p<prime.length;p++)if(prime[p])for(let j=p*p;j<prime.length;j+=p)prime[j]=0;
+ const maps={original:new Int8Array(max+2),alternative_1:new Int8Array(max+2),alternative_2:new Int8Array(max+2)};
+ let count=0;
+ for(let n=2;n<maps.original.length;n++){
+  if(prime[n]){count++;maps.alternative_1[n]=n===2?-1:(count%2?1:-1);maps.alternative_2[n]=count%2?-1:1;}
+  else maps.original[n]=count%2?1:-1;
+ }
+ const add=(a,b)=>[a[0]+b[0],a[1]+b[1]],neg=a=>[-a[0],-a[1]],scale=(a,s)=>[a[0]*s,a[1]*s],mag=a=>Math.hypot(...a),arg=a=>Math.atan2(a[1],a[0]),exp=a=>[Math.cos(a),Math.sin(a)],mul=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]];
+ function parse(s){
+  s=String(s).replace(/\s/g,'').replace(/−/g,'-').toLowerCase();const imaginary=s.endsWith('i');
+  if(imaginary)s=s.slice(0,-1)||'1';if(s==='-'||s==='+')s+='1';
+  const parts=s.split('/');if(parts.length>2||parts.some(x=>!/^[-+]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(x)))throw Error('Use a number or fraction, optionally ending in i.');
+  const x=Number(parts[0])/(parts.length===2?Number(parts[1]):1);
+  if(!Number.isFinite(x)||Math.abs(x)>1000||(x!==0&&Math.abs(x)<.001))throw Error('Use magnitudes from 1/1,000 to 1,000, or zero.');
+  return imaginary?[0,x]:[x,0];
+ }
+ function lane(r,model){
+  if(!r)return 0;
+  const v=Math.max(r,1/r),n=Math.floor(v);if(v>max)throw Error('Magnitude outside lane sieve.');
+  const a=maps[model];return a[n]+(v-n)*(a[n+1]-a[n]);
+ }
+ function base(q,settings,branch=1){
+  const r=mag(q);if(!r)return 0;const th=settings.map==='angular'?PI-2*Math.atan(r):PI/(1+r),l=lane(r,settings.model),w=2*r/(1+r*r);
+  // Positive branch, balanced clockwise counterpart at negative/imaginary axis.
+  const k=q[1]<0?1:q[0]<0?2:q[1]>0?3:0;
+  return branch*th+PI/2*l*w**settings.beta+k*PI/4;
+ }
+ function theta(p,settings){
+  const r=mag(p);if(p[0]<0&&p[1]===0){
+   if(settings.turn==='upper')return PI;if(settings.turn==='lower')return -PI;
+   const tau=Math.sign(lane(r,settings.model))*Math.sign(r-1);return tau?-tau*PI:PI;
+  }
+  return arg(p);
+ }
+ function pair(q,f){
+  const r=mag(q),n=Math.hypot(r,1),u=exp(f),a=scale(mul(q,u),1/n),b=scale(u,1/n);
+  return {q,f,a,b,chi:scale(mul(a,b),2),z:mag(a)**2-mag(b)**2,vector:[...a,...b]};
+ }
+ function pole(q,f){
+  const a=exp(arg(q)+f),b=[0,0];return {q:null,f,a,b,chi:[0,0],z:1,vector:[...a,...b],pole:true};
+ }
+ function make(A,B,settings){
+  const f=base(A,settings,settings.branch),g=base(B,settings,settings.branch)+TAU*settings.wind,r=mag(B),th=theta(B,settings);
+  const op=settings.op;if(!r&&(op==='loop' ||op==='true_loop'||op==='true_divide'))throw Error('A nonzero factor is required for this operation.');
+  if(!r&&op==='raw_divide'&&!mag(A))throw Error('Raw zero/zero ends at the singular pair; it has no normalized endpoint.');
+  function evalStep(t){
+   if(op==='add'||op==='subtract')return pair(add(A,scale(B,(op==='add'?1:-1)*t)),f+t*g);
+   if(op==='multiply'&&!r)return pair(scale(A,1-t),f+t*g);
+   if(op==='raw_divide'&&!r)return t===1?pole(A,f+g):pair(scale(A,1/(1-t)),f+t*g);
+   const radial=(u,sgn)=>scale(mul(A,exp(sgn*u*th)),Math.exp(sgn*u*Math.log(r)));
+   if(op==='multiply')return pair(radial(t,1),f+t*g);
+   if(op==='raw_divide')return pair(radial(t,-1),f+t*(g+th));
+   if(op==='true_divide')return pair(radial(t,-1),f-t*g);
+   if(op==='loop'||op==='true_loop'){
+    if(t<=.5)return pair(radial(2*t,-1),f+2*t*(op==='loop'?g+th:-g));
+    const u=2*t-1;return pair(radial(1-u,-1),f+(op==='loop'?g+th:-g)+u*g);
+   }
+   throw Error('Unknown operation.');
+  }
+  const ts=Array.from({length:481},(_,i)=>i/480);
+  let zeroT=null;const sign=op==='add'?1:op==='subtract'?-1:0;
+  if(sign&&r){const den=r*r,z=-sign*(A[0]*B[0]+A[1]*B[1])/den;
+   if(z>=0&&z<=1&&mag(add(A,scale(B,sign*z)))<1e-9){zeroT=z;ts.push(z);}}
+  ts.sort((a,b)=>a-b);const points=ts.map(evalStep);
+  return {evalStep,points,ts,zeroT,theta:th,phaseA:f,phaseB:g,loopPhase:th+2*g,delta:mag(B)?lane(r,settings.model):0,settings};
+ }
+ const gap=(x,y)=>Math.hypot(...x.vector.map((v,i)=>v-y.vector[i]));
+ return {maps,prime,parse,lane,base,theta,pair,make,gap,mag,TAU,PI};
+})();if(typeof module!=='undefined')module.exports=PDCPaths;
+(()=>{
+const P=PDCPaths,$=id=>document.getElementById(id),PI=Math.PI;
+const models=['original','alternative_1','alternative_2'], names=['Original','Alternative 1','Alternative 2'];
+const categories=['Prime','Composite left','Composite center','Composite right','Fraction','Negative sign','Unit','Zero / pole'];
+const colors=[
+['#bcecff','#327acb','#589fdf','#42c7f4','#8bc7f2','#4879b0','#e0f6ff','#d3f5ff'],
+['#ffe4a7','#bc671c','#df9c40','#ffbd51','#edc38a','#ae7740','#fff3d9','#ffe7c5'],
+['#e5d3ff','#9161c8','#b389e1','#cd9bff','#c1ade6','#8565ab','#f6eaff','#e8d6ff']];
+const active=()=>models.map((m,i)=>$(m).checked?i:-1).filter(i=>i>=0);
+const fmt=x=>Number(x.toPrecision(6)).toString();
+function category(q,lane){let r=Math.abs(q);if(q<0)return 5;if(r===1)return 6;if(!Number.isInteger(r))return 4;if(P.prime[r])return 0;return lane===0?2:lane<0?1:3}
+function categoryName(q,l){return q<0?'negative '+categories[category(-q,l)].toLowerCase():categories[category(q,l)]}
+function lane(q,m){return Math.abs(q)<1&&$('lower').value==='center'?0:P.lane(Math.abs(q),models[m])}
+function ht(r){return r<1?2-1/r:r}
+function viewHeight(r){return $('region').value==='lower'?1/r:ht(r)}
+function canvas(id){let el=$(id),w=el.clientWidth||500,h=el.clientHeight||490,d=Math.min(window.devicePixelRatio||1,2);el.width=w*d;el.height=h*d;let c=el.getContext('2d');c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);return[c,w,h]}
+function line(c,pts,col,width=1,dash=[]){if(!pts.length)return;c.beginPath();c.strokeStyle=col;c.lineWidth=width;c.setLineDash(dash);for(let i=0;i<pts.length;i++)i?c.lineTo(...pts[i]):c.moveTo(...pts[i]);c.stroke();c.setLineDash([])}
+function circle(c,p,r,color,fill=true,width=1){c.beginPath();c.arc(p[0],p[1],r,0,2*PI);if(fill){c.fillStyle=color;c.fill()}else{c.strokeStyle=color;c.lineWidth=width;c.stroke()}}
+function label(c,x,y,t,color='#b4c5d9',align='center'){c.font='11px system-ui';c.textAlign=align;c.fillStyle=color;c.fillText(t,x,y)}
+function data(){
+ let N=+$('limit').value,step=+$('steps').value,reg=$('region').value,signs=$('sign').value==='both'?[1,-1]:[$('sign').value==='negative'?-1:1],samples=[];
+ for(let i=step;i<=N*step;i++){let r=i/step;if(reg!=='lower')samples.push(r);if(reg!=='upper'&&(r!==1||reg==='lower'))samples.push(1/r)}
+ samples.sort((a,b)=>a-b);let points=[],traces=[];
+ for(let m of active())for(let s of signs){let trace=[];
+ for(let r of samples){let q=s*r,l=lane(q,m),cat=category(q,l),prime=Number.isInteger(r)&&P.prime[r],composite=Number.isInteger(r)&&r>1&&!prime;
+ let visible=(prime?$('primes').checked:composite?$('composites').checked:r===1||$('fractions').checked);
+ let p={q,r,l,m,s,cat,visible,prime,xyz:[s*Math.sin(l*PI/2),s*Math.cos(l*PI/2),viewHeight(r)]};trace.push(p);if(visible)points.push(p)}
+ traces.push({m,s,points:trace})}
+ return{N,signs,reg,points,traces,samples}
+}
+function key(n){return Math.abs(n)<1e-10?'0':n.toFixed(10)}
+function group(points,mode){let g=new Map;for(let p of points){let k=mode==='flat'?[p.q,p.s*p.l].map(key).join(';'):p.xyz.map(key).join(';');if(!g.has(k))g.set(k,[]);g.get(k).push(p)}return [...g.values()]}
+const hits={flat:[],cylinder:[]};
+function plot(mode,D){
+ const [c,W,H]=canvas(mode),N=D.N,reg=D.reg,az=+$('az').value*PI/180,el=+$('el').value*PI/180;
+ const lo=reg==='both'?2-N:1,hi=N,center=(lo+hi)/2,span=hi-lo,sc=Math.min(W*.28,H*.20),height=H*.77;
+ let proj,grid='#34465c';
+ if(mode==='flat'){
+  let min=D.signs.length===2?-N:D.signs[0]===1?lo:-hi,max=D.signs.length===2?N:D.signs[0]===1?hi:-lo;
+  // In both regions, keep signed strands on separate halves of the plane, so expanded
+  // subunit display cannot be mistaken for negative numerical values.
+  const fy=p=>D.signs.length===2?p.s*(viewHeight(p.r)-lo+1):p.s*viewHeight(p.r);
+  if(D.signs.length===2){min=-(span+1);max=span+1}
+  const x=l=>W/2+l*W*.30,y=h=>H-34-(h-min)/(max-min)*(H-70);
+  proj=p=>[x(p.s*p.l),y(fy(p))];
+  for(let k of [-1,0,1]){line(c,[[x(k),25],[x(k),H-23]],grid,.8,[3,5]);label(c,x(k),15,k===0?'Center':k<0?'Left':'Right')}
+  if(D.signs.length===2){line(c,[[21,y(0)],[W-21,y(0)]],grid);label(c,W/2,y(0)-7,'Sign boundary (display only)')}
+ }else{
+  const xyz=(x,y,z)=>[W/2+sc*(Math.cos(az)*x-Math.sin(az)*y),H/2-sc*Math.sin(el)*(Math.sin(az)*x+Math.cos(az)*y)-height*(z-center)/span*Math.cos(el)];
+  proj=p=>xyz(...p.xyz);
+  for(let z of [lo,lo+span/4,center,lo+span*.75,hi])line(c,Array.from({length:121},(_,i)=>xyz(Math.cos(i*PI/60),Math.sin(i*PI/60),z)),grid,.8);
+  for(let k=0;k<8;k++){let a=k*PI/4;line(c,[xyz(Math.sin(a),Math.cos(a),lo),xyz(Math.sin(a),Math.cos(a),hi)],grid,.6,[3,5])}
+ }
+ if($('traces').checked)for(let t of D.traces){let pts=t.points;
+ // Densify lane interpolation in the planar and curved projection itself.
+ for(let i=1;i<pts.length;i++){let a=pts[i-1],b=pts[i];const seg=[];
+ // Reciprocal subunit traces should follow the same lane interpolation parameter, not linear in q.
+ for(let j=0;j<=12;j++){let v=j/12,x=a.r<1&&b.r<=1?1/((1-v)/a.r+v/b.r):a.r+(b.r-a.r)*v;if(a.r<1&&b.r>1)continue;let l=lane(a.s*x,t.m);seg.push(proj({r:x,s:a.s,q:a.s*x,l,xyz:[a.s*Math.sin(l*PI/2),a.s*Math.cos(l*PI/2),viewHeight(x)]}))}
+ line(c,seg,colors[t.m][t.s<0?5:4]+'70',1.2,t.s<0?[3,3]:[])}
+ }
+ let groups=group(D.points,mode);
+ if(mode==='cylinder')groups.sort((a,b)=>{let z=g=>Math.sin(az)*g[0].xyz[0]+Math.cos(az)*g[0].xyz[1];return z(a)-z(b)});
+ hits[mode]=[];
+ for(let g of groups){let a=g[0],pt=proj(a);hits[mode].push({pt,group:g});let distinct=new Set(g.map(p=>p.m+';'+p.q)).size;
+ let integer=Number.isInteger(a.r),rad=integer?3.7:2.2,highlight=$('contacts').checked&&distinct>1;
+ g.forEach((p,i)=>{let col=colors[p.m][p.cat];circle(c,pt,rad+i*2.0,col,i===0&&p.s>0,1.65)});
+ if(highlight)circle(c,pt,rad+g.length*2+1,'#f6f4df',false,.9);
+ if($('labels').checked&&integer&&(N<=25||a.r<=5||a.r%5===0))label(c,pt[0]+10,pt[1]-4,g.map(p=>fmt(p.q)).filter((x,i,v)=>v.indexOf(x)===i).join('/'),'#cdd8e6','left');
+ }
+}
+function renderBase(){let D=data();$('limitLabel').textContent=D.N;plot('flat',D);plot('cylinder',D);
+ let layers=active(),pairs=[];
+ for(let i=0;i<layers.length;i++)for(let j=i+1;j<layers.length;j++){let a=layers[i],b=layers[j],n=D.samples.filter(r=>Math.abs(lane(r,a)-lane(r,b))<1e-10).length;pairs.push(names[a]+' ↔ '+names[b]+': '+n+' same-lane sampled magnitudes')}
+ let cross=group(D.points,'cylinder').filter(g=>new Set(g.map(x=>x.s)).size>1).length;
+ $('stats').textContent=(pairs.join('\n')||'Select two layers to compare.')+'\n'+cross+' sampled opposite-signed cylinder positions (not equal numerical values).'
+ $('legend').innerHTML=layers.map(i=>'<div class="legend-row"><strong>'+names[i]+'</strong>'+categories.map((k,j)=>'<span><i class="sw" style="background:linear-gradient(135deg,'+colors[i][j]+','+colors[i][j]+'85)"></i>'+k+'</span>').join('')+'</div>').join('');
+ $('boundaries').innerHTML=['0/1','0/−1','1/0','−1/0'].map((b,i)=>'<div class="fiber"><strong>'+b+'</strong><div>'+layers.map(j=>'<span class="sw" style="background:'+colors[j][7]+';border:1px solid '+colors[j][j===0?0:2]+'"></span>').join('')+'<span>'+(i<2?'zero quotient • '+(i===0?'positive':'negative')+' denominator':'formal pole • '+(i===2?'positive':'negative')+' numerator')+'</span></div></div>').join('')
+}
+function qfmt(q){if(!q)return 'formal pole';return fmt(q[0])+(Math.abs(q[1])<1e-10?'':(q[1]>=0?'+':'')+fmt(q[1])+'i')}
+function arithmetic(){const [c,W,H]=canvas('phase');let rows=[];try{
+ const A=P.parse($('a').value),B=P.parse($('b').value),s={map:$('map').value,beta:+$('beta').value,branch:+$('branch').value,turn:'auto',wind:0,op:$('op').value};
+ for(let m of active()){let settings={...s,model:models[m]},d=P.make(A,B,settings),end=d.evalStep(+$('t').value);rows.push({m,d,end})}
+ let phases=rows.flatMap(r=>r.d.points.map(p=>p.f));if(!phases.length){$('arithmetic').textContent='Select a layer.';return}
+ let lo=Math.min(...phases),hi=Math.max(...phases);if(hi-lo<.01){hi+=.5;lo-=.5}let x=t=>40+t*(W-60),y=p=>H-32-(p-lo)/(hi-lo)*(H-56);
+ for(let i=0;i<=4;i++){let p=lo+(hi-lo)*i/4;line(c,[[40,y(p)],[W-20,y(p)]],'#34465c');label(c,36,y(p)+3,fmt(p/PI)+'π','#b4c5d9','right')}
+ for(let r of rows){line(c,r.d.points.map((p,i)=>[x(r.d.ts[i]),y(p.f)]),colors[r.m][0],2);circle(c,[x(+$('t').value),y(r.end.f)],4,colors[r.m][0])}
+ label(c,W/2,H-8,'Operation progress');$('tLabel').textContent=Math.round(+$('t').value*100)+'%';
+ $('arithmetic').innerHTML='<table><thead><tr><th>Layer</th><th>Quotient at marker</th><th>Phase</th><th>Correction to canonical orientation</th></tr></thead><tbody>'+rows.map(r=>{let delta=r.end.q?P.base(r.end.q,{...s,model:models[r.m]},s.branch)-r.end.f:NaN;return '<tr><td style="color:'+colors[r.m][0]+'">'+names[r.m]+'</td><td>'+qfmt(r.end.q)+'</td><td>'+fmt(r.end.f*180/PI)+'°</td><td>'+(Number.isFinite(delta)?fmt(Math.atan2(Math.sin(delta),Math.cos(delta))*180/PI)+'°':'boundary')+'</td></tr>'}).join('')+'</tbody></table>'
+ }catch(e){$('arithmetic').textContent=e.message}}
+function render(){renderBase();arithmetic()}
+for(let mode of ['flat','cylinder'])$(mode).addEventListener('click',e=>{let rect=$(mode).getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top,list=hits[mode],g=list.reduce((b,a)=>Math.hypot(a.pt[0]-x,a.pt[1]-y)<(b?Math.hypot(b.pt[0]-x,b.pt[1]-y):Infinity)?a:b,null);
+ $(mode==='flat'?'flatInspect':'cylInspect').textContent=g&&Math.hypot(g.pt[0]-x,g.pt[1]-y)<22?g.group.map(p=>names[p.m]+': '+fmt(p.q)+' · '+categoryName(p.q,p.l)+' · lane '+fmt(p.l)).join('\n'):'No nearby visible sample.'});
+for(let el of document.querySelectorAll('input,select'))el.addEventListener('input',render);
+window.addEventListener('resize',render);render();
+})();
+</script></body></html>

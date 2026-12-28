@@ -1,0 +1,10 @@
+{
+  "settings": 222,
+  "proper_fraction_cases": 45534,
+  "prior_conflict_cases": 20112,
+  "max_reciprocal_residual": 1.186692873213599e-15,
+  "max_cancellation_residual": 8.95090418262362e-16,
+  "sampled_twin_coincidences": 2,
+  "prior_unchanged_axis_contacts": 14,
+  "errors": 0
+}

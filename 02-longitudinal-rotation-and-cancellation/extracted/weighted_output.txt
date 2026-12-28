@@ -1,0 +1,18 @@
+Shift 1 min 0 max 2 final 1 errors 0
+Shift 2 min -1 max 1 final 0 errors 0
+Shift 3 min 0 max 2 final 1 errors 0
+Shift 4 min 0 max 2 final 1 errors 0
+Shift 5 min -1 max 1 final 0 errors 0
+Shift 6 min -1 max 1 final 0 errors 0
+Shift 7 min 0 max 2 final 1 errors 0
+Shift 8 min 0 max 2 final 1 errors 0
+Shift 23 min -1 max 1 final -1 errors 0
+Shift 30 min 0 max 2 final 0 errors 0
+Shift 128 min -1 max 1 final 0 errors 0
+Shift 1000 min 0 max 2 final 0 errors 0
+Shift 1024 min 0 max 2 final 1 errors 0
+Shift 10000 min -1 max 1 final 0 errors 0
+Shift 100000 min 0 max 2 final 0 errors 0
+Shift 500000 min 0 max 2 final 1 errors 0
+Shift 1000000 min 0 max 2 final 1 errors 0
+Total checked 1360000000 global [-1,2] errors 0

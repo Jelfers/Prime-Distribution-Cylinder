@@ -1,0 +1,61 @@
+{
+  "integer_max": 1000000,
+  "prime_count": 78498,
+  "prime_turn_checks": 999997,
+  "prime_gap_centers": 78496,
+  "rational_upper_magnitudes": 11230,
+  "magnitudes_with_reciprocal_and_integer_samples": 2022460,
+  "signed_magnitude_cases": 4044920,
+  "prime_cancellation_cases": 12000000,
+  "lane_route_counts": {
+    "left_integer": 458755,
+    "right_integer": 462746,
+    "both_integer": 78499
+  },
+  "max_residuals": {
+    "balanced_flip_gap": 8.881784197001252e-16,
+    "balanced_flip_value": 1.2412670766236366e-16,
+    "double_flip_antipode": 1.249000902703301e-16,
+    "four_flip_identity": 2.7336071744532853e-16,
+    "reciprocal_reverses_turn": 0.0,
+    "quotient_rotation_cross_product": 2.220446049250313e-16,
+    "rotation_gap": 8.881784197001252e-16,
+    "imaginary_side_coordinate": 1.2212453270876722e-15,
+    "reciprocal_side_exchange": 0.0,
+    "endpoint_negation_complement": 3.552713678800501e-15,
+    "reciprocal_exchanges_N_D": 0.0,
+    "complementary_cancellation_numerator": 1.0466281979133164e-16,
+    "complementary_cancellation_zero_phase": 5.553717551227353e-16,
+    "prime_and_unit_reference": 1.3390594468821067e-16,
+    "raw_composite_antipodal": 6.418567910274799e-16,
+    "lane_selected_balanced_gap": 6.661338147750939e-16,
+    "lane_selected_reciprocal_direction": 0.0,
+    "lane_selected_imaginary_waypoint": 7.850462293418876e-17,
+    "cardinal_boundary_separation": 0.0,
+    "J_zero_phase_forward": 6.123233995736766e-17,
+    "J_pole_phase_backward": 6.123233995736766e-17
+  },
+  "graphs": [
+    {
+      "model": "selected_strands",
+      "vertices": 12,
+      "edges": 16,
+      "components": 2,
+      "cycle_rank": 6
+    },
+    {
+      "model": "plus_zero_circle",
+      "vertices": 12,
+      "edges": 20,
+      "components": 1,
+      "cycle_rank": 9
+    },
+    {
+      "model": "plus_zero_and_pole_circles",
+      "vertices": 12,
+      "edges": 24,
+      "components": 1,
+      "cycle_rank": 13
+    }
+  ]
+}

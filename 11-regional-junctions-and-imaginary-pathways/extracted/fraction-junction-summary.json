@@ -1,0 +1,68 @@
+{
+  "phaseSummary": {
+    "inherited_discrete": {
+      "settings": 37,
+      "reference_phase": 190134,
+      "reference_despite_nonzero_lanes": 1614,
+      "both_lanes_centered": 188520
+    },
+    "continuous_control_interpolation": {
+      "settings": 37,
+      "reference_phase": 139974,
+      "reference_despite_nonzero_lanes": 2,
+      "both_lanes_centered": 139972
+    }
+  },
+  "max_numerator_denominator": 192,
+  "prime_anchor_count": 32,
+  "settings": 222,
+  "upper_magnitudes": 11230,
+  "unit_intervals_reached": 192,
+  "exact_rational_map_tests": 2493060,
+  "angular_no_nonunit_rational_contacts_theorem_scope": 2493060,
+  "integer_gap_pair_interpolations": 11230,
+  "integer_gap_lane_checks": 11230,
+  "prime_adjacent_fraction_slope_checks": 10435,
+  "nonunit_junction_occurrences": 6,
+  "distinct_upper_values_by_type": {
+    "inherited_discrete beta=0 twin": [
+      "3"
+    ],
+    "continuous_control_interpolation beta=1 antipodal": [
+      "2"
+    ],
+    "inherited_discrete beta=0 antipodal": [
+      "3"
+    ],
+    "continuous_control_interpolation beta=0 antipodal": [
+      "3"
+    ]
+  },
+  "aggregate": {
+    "inherited_discrete beta=0": {
+      "twin": 2,
+      "antipodal": 2
+    },
+    "inherited_discrete beta=1": {
+      "twin": 0,
+      "antipodal": 0
+    },
+    "inherited_discrete beta=2": {
+      "twin": 0,
+      "antipodal": 0
+    },
+    "continuous_control_interpolation beta=0": {
+      "twin": 0,
+      "antipodal": 1
+    },
+    "continuous_control_interpolation beta=1": {
+      "twin": 0,
+      "antipodal": 1
+    },
+    "continuous_control_interpolation beta=2": {
+      "twin": 0,
+      "antipodal": 0
+    }
+  },
+  "old_axis_contact_occurrences": 56
+}

@@ -1,0 +1,3 @@
+add 100000000 tests; 13566323 matches; 86433677 orientation mismatches
+multiply 100000000 tests; 10796707 matches; 89203293 orientation mismatches
+All exact lane-arithmetic and convention-control assertions passed.

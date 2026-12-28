@@ -1,0 +1,62 @@
+{
+  "integer_max": 1000000,
+  "prime_count": 78498,
+  "exact_integer_period_checks": 3000000,
+  "counts": {
+    "0": {
+      "prime": 78498,
+      "composite": 921501,
+      "unit": 1,
+      "prime_period_p_plus_1": 78498,
+      "formula_matches": 1000000,
+      "branch_and_reciprocal_checks": 2000000
+    },
+    "1": {
+      "prime": 78498,
+      "composite": 921501,
+      "unit": 1,
+      "prime_period_p_plus_1": 78498,
+      "formula_matches": 1000000,
+      "branch_and_reciprocal_checks": 2000000
+    },
+    "2": {
+      "prime": 78498,
+      "composite": 921501,
+      "unit": 1,
+      "prime_period_p_plus_1": 78498,
+      "formula_matches": 1000000,
+      "branch_and_reciprocal_checks": 2000000
+    }
+  },
+  "integer_maxima": {
+    "0": {
+      "period": "2000002",
+      "magnitude": 1000000
+    },
+    "1": {
+      "period": "1000001000001000001",
+      "magnitude": 1000000
+    },
+    "2": {
+      "period": "1000001000002000002000001000001",
+      "magnitude": 1000000
+    }
+  },
+  "fraction_period_checks": 33690,
+  "fraction_maxima": {
+    "0": {
+      "period": "31878",
+      "magnitude": "190/63"
+    },
+    "1": {
+      "period": "10268005",
+      "magnitude": "192/61"
+    },
+    "2": {
+      "period": "416726982925",
+      "magnitude": "192/61"
+    }
+  },
+  "angular_nonunit_rational_period": "no finite return (proof; dense rotation)",
+  "errors": 0
+}

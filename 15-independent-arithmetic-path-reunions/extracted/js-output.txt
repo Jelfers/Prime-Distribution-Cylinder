@@ -1,0 +1,7 @@
+{
+  inherited_js_state_checks: 8452,
+  extra_imaginary_axis_checks: 80,
+  max_phase_residual_turns: 4.510281037539698e-16,
+  max_full_state_gap_at_exact_contacts: 1.8391349798466725e-15,
+  errors: 0
+}

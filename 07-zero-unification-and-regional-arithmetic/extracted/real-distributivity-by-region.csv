@@ -1,0 +1,7 @@
+sector,multipliers,triples,orientation_mismatches,rate
+negative quotient / negative denominator,91,12189996,12189996,1.0
+negative quotient / positive denominator,91,12189996,0,0.0
+positive quotient / negative denominator,91,12189996,12189996,1.0
+positive quotient / positive denominator,91,12189996,0,0.0
+zero quotient / negative denominator,1,133956,133956,1.0
+zero quotient / positive denominator,1,133956,0,0.0

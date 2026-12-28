@@ -1,0 +1,24 @@
+{
+  "integer_limit": 10000000,
+  "prime_count": 664579,
+  "OA_contacts_above_unit": 664578,
+  "OB_contacts_above_unit": 664578,
+  "triple_half_integer_contacts": 0,
+  "AB_equal_integer_positions_same_sign": 9335422,
+  "AB_equal_whole_unit_intervals": 8670843,
+  "AB_opposite_signed_integer_cylinder_contacts_at_primes_after_2": 664578,
+  "integer_lane_difference_checks": 19999998,
+  "exact_interval_comparison_checks": 19999998,
+  "rational_orientation_cases": 101070,
+  "phase_gap_max_residual_by_setting": {
+    "A beta 0": 4.440892098500626e-16,
+    "A beta 1": 2.220446049250313e-16,
+    "A beta 2": 1.1102230246251565e-16,
+    "B beta 0": 4.440892098500626e-16,
+    "B beta 1": 2.220446049250313e-16,
+    "B beta 2": 1.1102230246251565e-16
+  },
+  "commutation_checks": 414720,
+  "shared_contact_arithmetic_checks": 532512,
+  "errors": 0
+}

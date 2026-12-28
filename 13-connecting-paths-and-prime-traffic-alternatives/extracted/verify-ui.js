@@ -1,0 +1,26 @@
+const P=require('./paths.js'),fs=require('fs'),vm=require('vm'),assert=require('assert');
+const settings={model:'original',map:'rational',beta:1,op:'loop',branch:1,turn:'auto',wind:0};
+const A=P.parse('7'),B=P.parse('4'),a=P.make(A,B,settings);assert(P.gap(a.points[0],a.points.at(-1))>.001);assert(P.mag(a.points.at(-1).q.map((x,i)=>x-A[i]))<1e-10);
+const b=P.make(A,B,{...settings,op:'true_loop'});assert(P.gap(b.points[0],b.points.at(-1))<1e-10);
+const c=P.make(P.parse('2'),P.parse('-4'),{...settings,op:'add'}),d=P.make(P.parse('2'),P.parse('-4'),{...settings,op:'add',wind:1});
+assert(c.zeroT===.5&&d.zeroT===.5);assert(Math.abs(P.gap(c.evalStep(.5),d.evalStep(.5))-2)<1e-10);assert(P.gap(c.evalStep(1),d.evalStep(1))<1e-10);
+assert(P.make(A,P.parse('0'),{...settings,op:'raw_divide'}).points.at(-1).pole);
+assert(P.make(A,P.parse('0'),{...settings,op:'multiply'}).points.at(-1).q.every(x=>x===0));
+assert.deepStrictEqual([...P.maps.alternative_1.slice(1,14)],[0,-1,-1,0,1,0,-1,0,0,0,1,0,-1]);
+assert.deepStrictEqual([...P.maps.alternative_2.slice(1,14)],[0,-1,1,0,-1,0,1,0,0,0,-1,0,1]);
+let calls=0;const defaults={model:'original',map:'rational',beta:'1',op:'loop',a:'7',b:'4',branch:'1',turn:'auto',wind:'0',t:'1',az:'35',el:'25'};
+const ctx=new Proxy({}, {get(t,k){return t[k]||((...args)=>{assert(args.every(x=>typeof x!=='number'||Number.isFinite(x)),String(k));calls++})},set(t,k,v){t[k]=v;return true}});
+const nodes={};for(const id of [...Object.keys(defaults),'lanes','cylinder','quotient','phase','sphere','lift','status','tval'])nodes[id]={value:defaults[id],textContent:'',className:'',events:{},addEventListener(type,fn){this.events[type]=fn},getBoundingClientRect(){return{width:id==='lanes'?800:400,height:id==='lanes'?172:280}},getContext(){return ctx}};
+const sandbox={console,document:{getElementById:id=>nodes[id],querySelector:()=>({})},window:{devicePixelRatio:1}};
+vm.runInNewContext(fs.readFileSync('paths.js','utf8'),sandbox);vm.runInNewContext(fs.readFileSync('lab-ui.js','utf8'),sandbox);
+function change(id,v){nodes[id].value=String(v);nodes[id].events[Object.keys(nodes[id].events)[0]]();assert(!nodes.status.className.includes('error'),nodes.status.textContent)}
+assert(nodes.status.textContent.includes('Start: 7  →  Result: 7'));
+change('op','true_loop');assert(nodes.status.textContent.includes('gap 0'));
+change('model','alternative_1');change('model','alternative_2');change('map','angular');change('beta',2);change('branch',-1);
+change('op','add');change('a','2');change('b','-4');assert(nodes.status.textContent.includes('Zero crossing: 50%'));
+change('t',.5);change('wind',1);change('wind',-1);change('op','multiply');change('turn','upper');change('turn','lower');change('az',-120);change('el',60);
+change('b','0');change('op','raw_divide');change('t',1);assert(nodes.status.textContent.includes('formal pole'));
+change('op','multiply');change('b','2/3i');change('op','true_divide');change('op','subtract');change('a','0');
+nodes.b.value='0';nodes.op.value='raw_divide';nodes.op.events.change();assert(nodes.status.className.includes('error'));
+assert(calls>10000);
+console.log('PASSED: mathematical endpoint/gap controls, patterns, interior zero winding, formal pole/zero endpoints, 12 UI inputs, valid and invalid operand handling; '+calls+' mocked drawing operations. Live Chromium unavailable; browser rendering is not certified.');

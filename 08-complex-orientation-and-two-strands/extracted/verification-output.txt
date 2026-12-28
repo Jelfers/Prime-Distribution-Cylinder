@@ -1,0 +1,78 @@
+{
+  "exact_projective_phase_pair_tests": 1679616,
+  "phase_coordinates": 1296,
+  "distinct_value_samples": 1295,
+  "oriented_value_samples": 7762,
+  "arithmetic_rows": [
+    {
+      "operation": "add",
+      "tests": 60248644,
+      "on_strands": 6793300,
+      "off_strands": 53455344,
+      "zero_outputs": 46548,
+      "zero_outputs_off_strands": 31024,
+      "on_rate": 0.11275440489581808
+    },
+    {
+      "operation": "subtract",
+      "tests": 60248644,
+      "on_strands": 6793300,
+      "off_strands": 53455344,
+      "zero_outputs": 46548,
+      "zero_outputs_off_strands": 31024,
+      "on_rate": 0.11275440489581808
+    },
+    {
+      "operation": "multiply",
+      "tests": 60248644,
+      "on_strands": 6791988,
+      "off_strands": 53456656,
+      "zero_outputs": 31044,
+      "zero_outputs_off_strands": 20688,
+      "on_rate": 0.11273262847210304
+    },
+    {
+      "operation": "divide",
+      "tests": 60233120,
+      "on_strands": 6786808,
+      "off_strands": 53446312,
+      "zero_outputs": 15520,
+      "zero_outputs_off_strands": 10344,
+      "on_rate": 0.1126756840754721
+    }
+  ],
+  "torus_grid_points": 161202,
+  "torus_max_surface_equation_error": 6.106226635438361e-15,
+  "complex_sign_grid": 25921,
+  "bridge_rows": [
+    {
+      "map": "rational",
+      "points_per_strand": 200001,
+      "u_winding": -1,
+      "v_winding": -1,
+      "one_strand_length": 3.5242795885572598,
+      "loop_length": 7.0485591771145195,
+      "negative_class_lower_bound": 3.5124073655203634
+    },
+    {
+      "map": "angular",
+      "points_per_strand": 200001,
+      "u_winding": -1,
+      "v_winding": -1,
+      "one_strand_length": 3.512407365520364,
+      "loop_length": 7.024814731040728,
+      "negative_class_lower_bound": 3.5124073655203634
+    }
+  ],
+  "bridge_max_reciprocal_error": 1.4918621893400541e-15,
+  "symmetry_graph": {
+    "vertices": 8,
+    "edges": 16,
+    "cycle_rank": 9,
+    "description": "complete bipartite graph K4,4; four boundary vertices and four oriented unit vertices"
+  },
+  "integer_magnitude_controls": 1000000,
+  "primes": 78498,
+  "composites": 921501,
+  "failed_assertions": 0
+}

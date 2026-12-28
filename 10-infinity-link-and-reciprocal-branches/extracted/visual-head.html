@@ -1,0 +1,22 @@
+<div id="pdc-infinity-view">
+<style>
+#pdc-infinity-view{display:grid;gap:10px;color:var(--foreground)}
+#pdc-infinity-view .link-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:8px 14px}
+#pdc-infinity-view .link-controls label{display:grid;gap:3px;min-width:0}
+#pdc-infinity-view canvas{display:block;width:100%;height:330px}
+#pdc-infinity-view .link-legend{display:flex;gap:14px;flex-wrap:wrap}
+#pdc-infinity-view .link-legend span{display:flex;gap:5px;align-items:center}
+#pdc-infinity-view .link-legend i{width:18px;height:3px;display:inline-block}
+</style>
+<div class="link-controls">
+ <label>Positive orientation offset: <span id="il-offsetval" class="tabular-nums">0°</span><input id="il-offset" type="range" class="form-range" min="0" max="180" value="0"></label>
+ <label>View rotation<input id="il-view" type="range" class="form-range" min="-180" max="180" value="35"></label>
+ <label>View elevation<input id="il-elev" type="range" class="form-range" min="-80" max="80" value="29"></label>
+ <label>Height transformation<select id="il-map" class="form-select"><option value="angular">Angular</option><option value="rational">Rational</option></select></label>
+ <label>Prime coupling<select id="il-mode" class="form-select"><option value="none">None (original loops)</option><option value="damped">Damped</option><option value="squared">Strongly damped</option></select></label>
+</div>
+<div id="il-status" aria-live="polite"></div>
+<canvas id="il-canvas" role="img" aria-label="Rotatable three-dimensional projection of the positive and negative closed loops on the orientation torus"></canvas>
+<div class="link-legend text-small"><span><i style="background:var(--viz-series-1)"></i>Negative loop</span><span><i style="background:var(--viz-series-2)"></i>Positive loop</span><span><i style="background:var(--foreground)"></i>Zero and pole endpoints</span></div>
+<div id="il-note" class="text-small text-muted"></div>
+</div>

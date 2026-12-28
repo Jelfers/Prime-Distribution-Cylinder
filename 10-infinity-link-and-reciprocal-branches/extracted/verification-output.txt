@@ -1,0 +1,21 @@
+{
+  "opposite_loop_pairs": 4,
+  "distance_tests": 8000000,
+  "linking_projection_checks": 42,
+  "absolute_linking_number_all_displaced_pairs": 1,
+  "maximum_distance_identity_error": 1.7763568394002505e-15,
+  "prime_count": 78498,
+  "angle_rows": [
+    {
+      "map": "angular",
+      "acute_crossing_angle_degrees": 53.13010235415599,
+      "smooth_opposite_ray_continuations": 2
+    },
+    {
+      "map": "rational",
+      "acute_crossing_angle_degrees": 35.31357430282573,
+      "smooth_opposite_ray_continuations": 2
+    }
+  ],
+  "errors": 0
+}

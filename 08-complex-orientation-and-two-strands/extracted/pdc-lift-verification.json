@@ -1,0 +1,11 @@
+{
+  "byte_identical_inherited_core": "3f64ee3b93c6f329db67b349e338d5df6e3f92c839d02e78967b33733854e1d1",
+  "original_file_available_for_comparison": true,
+  "settings": 370,
+  "baseCoordinateChecks": 1375062,
+  "orientedLiftChecks": 8250372,
+  "priorAxisContacts": 14,
+  "selectedPhaseSeparations": 14,
+  "collisionsIfSamePhaseAndOnlyBaseRetained": 14,
+  "errors": 0
+}

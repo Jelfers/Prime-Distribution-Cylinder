@@ -1,0 +1,9 @@
+pair,signed_contact_inputs,operation,ordered_cases,result_on_nonzero_shared_set,numeric_zero_outputs,unit_magnitude_outputs
+O-A,258,add,66564,0,258,0
+O-A,258,subtract,66564,0,258,0
+O-A,258,multiply,66564,1540,0,516
+O-A,258,divide,66564,1540,0,516
+O-B,258,add,66564,0,258,0
+O-B,258,subtract,66564,0,258,0
+O-B,258,multiply,66564,1540,0,516
+O-B,258,divide,66564,1540,0,516

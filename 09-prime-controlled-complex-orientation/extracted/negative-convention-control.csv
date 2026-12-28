@@ -1,0 +1,10 @@
+convention,input_type,phase_0,phase_90,phase_180,phase_270
+numerator_negation,unit,1,0,0,0
+numerator_negation,prime,78498,0,0,0
+numerator_negation,composite,0,0,921501,0
+mirrored_local_lane,unit,1,0,0,0
+mirrored_local_lane,prime,78498,0,0,0
+mirrored_local_lane,composite,921501,0,0,0
+physical_antipode,unit,0,0,1,0
+physical_antipode,prime,0,0,78498,0
+physical_antipode,composite,921501,0,0,0

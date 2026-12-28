@@ -1,0 +1,15 @@
+{
+  "settings": 370,
+  "K": 32,
+  "D": 24,
+  "end": 12,
+  "M": 23,
+  "coordinateChecks": 1294176,
+  "integerChecks": 4440,
+  "symmetryChecks": 485316,
+  "anchorChecks": 9324,
+  "gateChecks": 900,
+  "errors": 0,
+  "exactContactChecks": 3984,
+  "longitudinalMidpointTests": 5
+}

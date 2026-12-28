@@ -1,0 +1,3 @@
+Sieve through 100000000; primes 5761455, quarter-turns 11522907, completed gaps 5761453
+Verified integer traffic identity at 99999997 endpoints; coupled path samples through 10000000; complementary cancellation tests 8000000
+All assertions passed.

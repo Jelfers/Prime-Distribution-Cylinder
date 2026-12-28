@@ -1,0 +1,39 @@
+shift 1: 86.708450% pure, 13.291550% one, 0.000000% two; independent baseline 44.016847% ; net 1
+shift 2: 81.242270% pure, 12.111960% one, 6.645770% two; independent baseline 44.016851% ; net 2
+shift 3: 74.596500% pure, 13.291550% one, 12.111950% two; independent baseline 44.016855% ; net 3
+shift 4: 70.302750% pure, 12.119110% one, 17.578140% two; independent baseline 44.016855% ; net 5
+shift 5: 64.836550% pure, 13.291540% one, 21.871910% two; independent baseline 44.016859% ; net 6
+shift 6: 62.714720% pure, 10.947400% one, 26.337880% two; independent baseline 44.016859% ; net 6
+shift 7: 57.904340% pure, 13.291550% one, 28.804110% two; independent baseline 44.016863% ; net 7
+shift 8: 56.284380% pure, 12.119650% one, 31.595970% two; independent baseline 44.016863% ; net 9
+shift 9: 53.185670% pure, 13.291530% one, 33.522800% two; independent baseline 44.016863% ; net 11
+shift 10: 52.448360% pure, 11.727310% one, 35.824330% two; independent baseline 44.016863% ; net 13
+shift 11: 49.704300% pure, 13.291520% one, 37.004180% two; independent baseline 44.016867% ; net 14
+shift 12: 50.209030% pure, 10.941800% one, 38.849170% two; independent baseline 44.016867% ; net 14
+shift 13: 47.476270% pure, 13.291530% one, 39.232200% two; independent baseline 44.016871% ; net 15
+shift 14: 47.773650% pure, 11.882270% one, 40.344080% two; independent baseline 44.016871% ; net 17
+shift 15: 46.091840% pure, 13.291510% one, 40.616650% two; independent baseline 44.016871% ; net 19
+shift 16: 46.449560% pure, 12.119390% one, 41.431050% two; independent baseline 44.016871% ; net 21
+shift 17: 45.121450% pure, 13.291500% one, 41.587050% two; independent baseline 44.016875% ; net 22
+shift 18: 46.515930% pure, 10.942240% one, 42.541830% two; independent baseline 44.016875% ; net 22
+shift 19: 44.477270% pure, 13.291520% one, 42.231210% two; independent baseline 44.016875% ; net 22
+shift 20: 45.433120% pure, 11.727160% one, 42.839720% two; independent baseline 44.016875% ; net 22
+shift 23: 43.779370% pure, 13.291510% one, 42.929120% two; independent baseline 44.016879% ; net 21
+shift 32: 44.274460% pure, 12.120190% one, 43.605350% two; independent baseline 44.016887% ; net 7
+shift 64: 44.263690% pure, 12.118140% one, 43.618170% two; independent baseline 44.016915% ; net -22
+shift 128: 44.199750% pure, 12.118200% one, 43.682050% two; independent baseline 44.016955% ; net -18
+shift 256: 44.243830% pure, 12.119010% one, 43.637160% two; independent baseline 44.017016% ; net 61
+shift 512: 44.199580% pure, 12.114060% one, 43.686360% two; independent baseline 44.017132% ; net 118
+shift 1000: 44.639240% pure, 11.725220% one, 43.635540% two; independent baseline 44.017276% ; net 106
+shift 1024: 44.259920% pure, 12.115390% one, 43.624690% two; independent baseline 44.017289% ; net 125
+shift 10000: 44.509440% pure, 11.728440% one, 43.762120% two; independent baseline 44.019310% ; net 134
+shift 100000: 44.495460% pure, 11.704480% one, 43.800060% two; independent baseline 44.030272% ; net 1258
+shift 500000: 44.547340% pure, 11.651910% one, 43.800750% two; independent baseline 44.058901% ; net -1303
+shift 1000000: 44.572630% pure, 11.601750% one, 43.825620% two; independent baseline 44.083091% ; net -5627
+EXHAUSTIVE_ADD n+k<= 10000: -1,49995000,20000700,10787100,19207200,9285073,5294064,20000700,5493036,9922127,754606,19244865,19207200,10778330,9999,48201,19196664,19207200,0,1473080
+FIXED_SHIFT_CHECKS=1360000000 identity_failures=0 pi(10m)=664579
+CANCELLATION period 23: 23 distinct angular residues, axial range [0.000000,0.000000], radius [0.99999999999999989,1.00000000000000000], max cycle repeat error 0.00000000004795436, spans: 58 152 246
+CANCELLATION period 97: 97 distinct angular residues, axial range [0.00000000000000000,0.00000000000000000], radius [0.99999999999999989,1.00000000000000000], max cycle repeat error 0.00000000001157463, spans: 58 152 246
+CANCELLATION period 257: 257 distinct angular residues, axial range [0.00000000000000000,0.00000000000000000], radius [0.99999999999999989,1.00000000000000000], max cycle repeat error 0.00000000000429867, spans: 58 152 246
+CANCELLATION period 1024: 1024 distinct angular residues, axial range [0.00000000000000000,0.00000000000000000], radius [0.99999999999999989,1.00000000000000000], max cycle repeat error 0.00000000000066069, spans: 58 152 246
+elapsed 6.714 seconds

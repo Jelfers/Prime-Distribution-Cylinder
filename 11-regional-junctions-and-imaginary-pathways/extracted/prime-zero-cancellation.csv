@@ -1,0 +1,13 @@
+region,height_map,beta,magnitudes,primes,composites,unit,center_zero,composite_orientation,max_error
+integer,angular,0,1000000,78498,921501,1,0/i,0/(-i),1.3198622194151366e-16
+integer,angular,1,1000000,78498,921501,1,0/i,signed deviation from 0/i,3.5099772734081615e-16
+integer,angular,2,1000000,78498,921501,1,0/i,signed deviation from 0/i,3.5099772734081615e-16
+integer,rational,0,1000000,78498,921501,1,0/i,0/(-i),3.5099772734081615e-16
+integer,rational,1,1000000,78498,921501,1,0/i,signed deviation from 0/i,3.5099772734081615e-16
+integer,rational,2,1000000,78498,921501,1,0/i,signed deviation from 0/i,3.5099772734081615e-16
+reciprocal,angular,0,1000000,78498,921501,1,0/i,0/(-i),4.838415258392246e-16
+reciprocal,angular,1,1000000,78498,921501,1,0/i,signed deviation from 0/i,5.553717551227353e-16
+reciprocal,angular,2,1000000,78498,921501,1,0/i,signed deviation from 0/i,5.553717551227353e-16
+reciprocal,rational,0,1000000,78498,921501,1,0/i,0/(-i),5.553717551227353e-16
+reciprocal,rational,1,1000000,78498,921501,1,0/i,signed deviation from 0/i,5.553717551227353e-16
+reciprocal,rational,2,1000000,78498,921501,1,0/i,signed deviation from 0/i,5.553717551227353e-16

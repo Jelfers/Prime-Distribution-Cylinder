@@ -1,0 +1,3 @@
+map,points_per_strand,u_winding,v_winding,one_strand_length,loop_length,negative_class_lower_bound
+rational,200001,-1,-1,3.5242795885572598,7.0485591771145195,3.5124073655203634
+angular,200001,-1,-1,3.512407365520364,7.024814731040728,3.5124073655203634

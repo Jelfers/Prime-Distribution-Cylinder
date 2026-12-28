@@ -1,0 +1,186 @@
+<div id="pdc-all-fraction-lab">
+  <style>
+    #pdc-all-fraction-lab{display:grid;gap:calc(var(--font-size-base)*.8)}
+    #pdc-all-fraction-lab .pdc-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    #pdc-all-fraction-lab .pdc-controls label{display:block}
+    #pdc-all-fraction-lab .pdc-controls select,#pdc-all-fraction-lab .pdc-controls input{width:100%}
+    #pdc-all-fraction-lab .pdc-panels{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:12px;align-items:start}
+    #pdc-all-fraction-lab canvas{display:block;width:100%;max-width:100%}
+    #pdc-all-fraction-lab .pdc-legend{display:flex;flex-wrap:wrap;gap:6px 13px}
+    #pdc-all-fraction-lab .pdc-legend span{display:inline-flex;gap:5px;align-items:center}
+    #pdc-all-fraction-lab .pdc-legend i{width:9px;height:9px;border-radius:100%;background:currentColor;display:inline-block}
+    #pdc-all-fraction-lab .pdc-legend i.square{border-radius:0}
+    #pdc-all-fraction-lab .pdc-legend i.diamond{border-radius:0;transform:rotate(45deg) scale(.8)}
+    #pdc-all-fraction-lab .pdc-lookup{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    #pdc-all-fraction-lab .pdc-lookup input{flex:1;min-width:120px}
+    #pdc-all-fraction-lab .pdc-lookup label{flex-basis:100%}
+    #pdc-all-fraction-lab .pdc-swatch{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
+    #pdc-all-fraction-lab .pdc-detail{min-height:2.5em}
+    #pdc-all-fraction-lab [hidden]{display:none!important}
+    @media(max-width:560px){#pdc-all-fraction-lab .pdc-panels{grid-template-columns:1fr}#pdc-all-fraction-lab .pdc-end-panel{max-width:320px;width:100%;justify-self:center}}
+    @media(max-width:350px){#pdc-all-fraction-lab .pdc-controls{grid-template-columns:1fr}}
+  </style>
+  <h3>PDC fraction comparison</h3>
+  <div class="pdc-controls">
+    <div><label class="form-label" for="pdc-all-stage">Geometry</label><select class="form-select" id="pdc-all-stage"><option value="flat">1 · Positive flat plane</option><option value="half">2 · Positive half-cylinder</option><option value="full">3 · Joined inverted halves</option><option value="long">4 · Longitudinal roll</option></select></div>
+    <div><label class="form-label" for="pdc-all-layout">Fraction placement</label><select class="form-select" id="pdc-all-layout"><option value="baseline">Original interpolation</option><option value="center" selected>Centered prime-derived anchors</option><option value="split">Left/right ratio families</option><option value="gates">Alternating fractional gates</option></select></div>
+    <div><label class="form-label" for="pdc-all-opt">Prime pairing</label><select class="form-select" id="pdc-all-opt"><option value="1" selected>Option 1 · 1/2, 2/3, 3/5…</option><option value="2">Option 2 · 2/3, 3/5, 5/7…</option><option value="3">Option 3 · 1/2, 3/5, 7/11…</option><option value="4">Option 4 · 2/3, 5/7, 11/13…</option></select></div>
+    <div><label class="form-label" for="pdc-all-source">Anchor source</label><select class="form-select" id="pdc-all-source"><option value="ratios">Adjacent prime ratios</option><option value="reciprocal">Reciprocal primes</option><option value="both" selected>Ratios + reciprocals</option></select></div>
+    <div><label class="form-label" for="pdc-all-method">Cylindrical placement</label><select class="form-select" id="pdc-all-method"><option value="surface">Surface</option><option value="track">Interior · coordinate chords</option><option value="anchor">Interior · anchor chords</option></select></div>
+    <div><label class="form-label" for="pdc-all-range">Magnitude range</label><select class="form-select" id="pdc-all-range"><option value="0,1" selected>0 to 1 (proper fractions)</option><option value="0.5,1">1/2 to 1</option><option value="0.9,1">0.9 to 1</option><option value="0.99,1">0.99 to 1</option><option value="0,12">0 to 12</option><option value="0,23">0 to 23</option></select></div>
+    <div><label class="form-label" for="pdc-all-K">First primes</label><select class="form-select" id="pdc-all-K"><option>8</option><option>16</option><option selected>32</option><option>64</option><option>128</option><option>256</option><option>512</option><option>1024</option></select></div>
+    <div><label class="form-label" for="pdc-all-D">Ordinary denominator cap</label><select class="form-select" id="pdc-all-D"><option>1</option><option>2</option><option>4</option><option>8</option><option selected>12</option><option>24</option><option>48</option><option>96</option></select></div>
+    <div id="pdc-all-rotate-box"><label class="form-label" for="pdc-all-rotate">Rotation <span id="pdc-all-angle">30°</span></label><input type="range" class="form-range" id="pdc-all-rotate" min="-180" max="180" value="30" step="5"></div>
+    <div id="pdc-all-turn-box"><label class="form-label" for="pdc-all-M">Magnitudes per turn</label><select class="form-select" id="pdc-all-M"><option>2</option><option>6</option><option>12</option><option selected>23</option><option>97</option></select></div>
+  </div>
+  <div class="pdc-legend text-small">
+    <span><i style="color:var(--viz-series-1)"></i>Prime</span>
+    <span><i style="color:var(--viz-series-2)"></i>Composite</span>
+    <span><i class="diamond" style="color:var(--viz-series-3)"></i>Option 3 family</span>
+    <span><i class="diamond" style="color:var(--viz-series-4)"></i>Option 4 family</span>
+    <span><i class="square" style="color:var(--viz-series-5)"></i>Reciprocal</span>
+    <span><i class="square" style="color:var(--viz-series-6)"></i>Unit seed / shared anchor</span>
+    <span><i style="color:var(--muted-foreground)"></i>Other fractions / unit</span>
+  </div>
+  <div class="pdc-panels">
+    <div><canvas id="pdc-all-main" role="img" aria-label="Prime distribution plane or cylinder, showing distinct rational points"></canvas></div>
+    <div class="pdc-end-panel" id="pdc-all-end-panel">
+      <h3>End-on view</h3>
+      <canvas id="pdc-all-end" role="img" aria-label="Transverse section showing the radial coordinates of the displayed points"></canvas>
+    </div>
+  </div>
+  <div id="pdc-all-summary" class="text-small" aria-live="polite"></div>
+  <div id="pdc-all-axis" hidden class="pdc-lookup"><span id="pdc-all-axis-text" class="text-small"></span><button class="btn" type="button" id="pdc-all-axis-button">Inspect axis contact</button></div>
+  <div class="pdc-detail" id="pdc-all-detail" aria-live="polite">Tap a plotted point or locate an exact fraction.</div>
+  <form class="pdc-lookup" id="pdc-all-lookup">
+    <label for="pdc-all-query" class="form-label">Locate a rational</label><input id="pdc-all-query" class="form-control" value="3/5" placeholder="3/5"><button class="btn btn-primary" type="submit">Locate</button>
+  </form>
+  <div id="pdc-all-error" class="text-small text-destructive" role="alert"></div>
+  <span class="pdc-swatch" id="pdc-all-colors" aria-hidden="true"></span>
+  <script>
+  /*__PDC_CORE__*/
+  (() => {
+    const root=document.getElementById('pdc-all-fraction-lab'),$=k=>root.querySelector('#pdc-all-'+k);
+    const fields=['stage','layout','opt','source','method','range','K','D','rotate','M'];
+    const canvas=$('main'),endCanvas=$('end');
+    let model,pts=[],marks=[],selected=null,param={},drawQueued=false,contacts=[];
+    const labels={prime:'prime',composite:'composite',unit:'unit 1',fraction:'ordinary fraction',left:'Option 3 / left gap ratio',right:'Option 4 / right gap ratio',reciprocal:'reciprocal prime',both:'shared ratio and reciprocal anchor',seed:'unit seed'};
+    function color(variable){const el=$('colors');el.style.color='var('+variable+')';return getComputedStyle(el).color;}
+    function palette(){return {prime:color('--viz-series-1'),composite:color('--viz-series-2'),left:color('--viz-series-3'),right:color('--viz-series-4'),reciprocal:color('--viz-series-5'),both:color('--viz-series-6'),seed:color('--viz-series-6'),fraction:color('--muted-foreground'),unit:color('--foreground'),fg:color('--foreground'),muted:color('--muted-foreground'),border:color('--border'),bg:color('--background')};}
+    function updateParams(){
+      const stage=$('stage').value,layout=$('layout').value,source=$('source').value;
+      const [start,end]=$('range').value.split(',').map(Number);
+      param={stage,layout,source,opt:Number($('opt').value),K:Number($('K').value),D:Number($('D').value),method:$('method').value,M:Number($('M').value),rot:Number($('rotate').value)*Math.PI/180,start,end};
+      $('method').disabled=stage==='flat';$('opt').disabled=layout==='baseline'||source==='reciprocal';$('source').disabled=layout==='baseline';$('K').disabled=layout==='baseline';
+      $('rotate-box').hidden=stage==='flat';$('turn-box').hidden=stage!=='long';
+      $('end-panel').hidden=stage==='flat';$('angle').textContent=$('rotate').value+'°';
+    }
+    function setup(c,h){const w=Math.max(230,Math.round(c.getBoundingClientRect().width||root.getBoundingClientRect().width||340));h=Math.round(h);let ratio=Math.min(2,window.devicePixelRatio||1);c.width=Math.round(w*ratio);c.height=Math.round(h*ratio);c.style.height=h+'px';const ctx=c.getContext('2d');ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,w,h);ctx.font='12px system-ui, sans-serif';return {w,h,ctx};}
+    function path(ctx,points,stroke,width=1,close=false){if(!points.length)return;ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));if(close)ctx.closePath();ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke();}
+    function text(ctx,s,x,y,fill,align='center'){ctx.fillStyle=fill;ctx.textAlign=align;ctx.fillText(s,x,y);}
+    function shape(ctx,x,y,p,c,sign=1,selected=false,scale=1){
+      const r=(p.kind==='fraction'?2.3:p.kind==='prime'||p.kind==='composite'||p.kind==='unit'?4.15:3.8)*scale;
+      ctx.beginPath();
+      if(p.kind==='left'||p.kind==='right'){ctx.moveTo(x,y-r);ctx.lineTo(x+r,y);ctx.lineTo(x,y+r);ctx.lineTo(x-r,y);ctx.closePath();}
+      else if(['reciprocal','both','seed'].includes(p.kind)){ctx.rect(x-r*.85,y-r*.85,r*1.7,r*1.7);}
+      else ctx.arc(x,y,r,0,Math.PI*2);
+      ctx.fillStyle=c[p.kind];ctx.strokeStyle=c[p.kind];ctx.lineWidth=1.1;ctx.globalAlpha=p.kind==='fraction'?.58:.95;
+      if(sign<0||p.kind==='unit')ctx.stroke();else ctx.fill();
+      ctx.globalAlpha=1;
+      if(selected){ctx.beginPath();ctx.arc(x,y,r+3,0,Math.PI*2);ctx.strokeStyle=c.fg;ctx.lineWidth=1.5;ctx.stroke();}
+    }
+    const isSelected=(p,sign)=>selected&&p.key===selected.key&&sign===selected.sign;
+    function draw(){
+      drawQueued=false;if(!model)return;
+      const c=palette(),{stage,start,end,rot,M,method}=param;
+      const height=stage==='flat'?Math.min(640,Math.max(400,(end-start)*28+60)):440;
+      let {w,h,ctx}=setup(canvas,height);
+      const flat=stage==='flat',long=stage==='long',signs=stage==='full'||stage==='long'?[1,-1]:[1],cos=Math.cos(rot),sin=Math.sin(rot),range=end-start;
+      const zscale=(h-105)/range,rscale=Math.min(w*.28,108),longR=Math.min(h*.34,w*.25),longScale=(w-2*longR*.25-28)/(2*(PDC.A+PDC.d));
+      function project(p){
+        if(flat)return [w/2+p[0]*w*.30, h-32-(p[2]-start)*(h-67)/range,0];
+        if(long){let u=cos*p[1]+sin*p[2],v=-sin*p[1]+cos*p[2];return [w/2+p[0]*longScale+v*longR*.24,h/2-u*longR-v*longR*.13,v];}
+        let u=cos*p[0]+sin*p[1],v=-sin*p[0]+cos*p[1];return [w/2+u*rscale,h-51-(p[2]-start)*zscale-v*26,v];
+      }
+      ctx.strokeStyle=c.border;ctx.lineWidth=1;
+      if(flat){
+        ctx.strokeRect(10,25,w-20,h-47);
+        [-1,0,1].forEach((x,i)=>text(ctx,['Left −1','Center 0','Right +1'][i],w/2+x*w*.30,17,c.muted));
+        const ticks=range<=1?Array.from({length:5},(_,i)=>start+range*i/4):Array.from({length:Math.floor(range)+1},(_,i)=>start+i).filter((v,i)=>i%Math.max(1,Math.floor(range/6))===0);
+        for(let q of ticks)text(ctx,String(Number(q.toFixed(4))),12,project([0,0,q])[1]+4,c.muted,'left');
+      }else{
+        // Structural cylinder boundaries only; never connect number points.
+        const ring=(q,xaxis,sign=1)=>Array.from({length:73},(_,j)=>{
+          const t=stage==='half'?-Math.PI/2+j*Math.PI/72:j*2*Math.PI/72;
+          return project(long?[xaxis,Math.cos(t),Math.sin(t)]:[Math.sin(t),Math.cos(t),q]);});
+        if(long){
+          const lo=-(PDC.A+PDC.d),hi=PDC.A+PDC.d;
+          for(let x of [lo,-PDC.A+PDC.d,PDC.A-PDC.d,hi])path(ctx,ring(0,x),c.border);
+          for(let t of [0,Math.PI/2,Math.PI,3*Math.PI/2])path(ctx,[project([lo,Math.cos(t),Math.sin(t)]),project([hi,Math.cos(t),Math.sin(t)])],c.border);
+          text(ctx,'Positive band',Math.max(65,w*.23),18,c.muted);text(ctx,'Negative band',Math.min(w-65,w*.77),18,c.muted);
+        }else{
+          path(ctx,ring(start,0),c.border);path(ctx,ring(end,0),c.border);
+          const ts=stage==='half'?[-Math.PI/2,Math.PI/2]:[-Math.PI/2,Math.PI/2,0,Math.PI];
+          for(let t of ts)path(ctx,[project([Math.sin(t),Math.cos(t),start]),project([Math.sin(t),Math.cos(t),end])],c.border);
+          text(ctx,stage==='half'?'Positive half-cylinder':'Joined positive / negative halves',w/2,18,c.muted);
+        }
+      }
+      marks=[];let cross=[],inside=0,radialMin=1,totalFrac=0;
+      const stride=Math.max(1,Math.ceil(pts.length/8000));let ordinal=0;
+      for(let p of pts){ordinal++;for(let sign of signs){
+        const position=PDC.coord(p,model,stage,method,sign,M),screen=project(position),radius=flat?null:PDC.radius(position,stage);
+        if(!flat&&p.b!==1){totalFrac++;if(radius<1-1e-9)inside++;radialMin=Math.min(radialMin,radius);}
+        if(p.kind==='fraction'&&ordinal%stride!==0&&!isSelected(p,sign))continue;
+        marks.push({p,sign,position,screen,radius});
+        if(!flat)cross.push({p,sign,position,radius});
+      }}
+      marks.sort((a,b)=>a.screen[2]-b.screen[2]);
+      for(let m of marks){
+        const [x,y]=m.screen;shape(ctx,x,y,m.p,c,m.sign,isSelected(m.p,m.sign),pts.length>3500?.65:pts.length>1000?.8:1);
+        if((m.p.b===1&&(!long||pts.length<400))||isSelected(m.p,m.sign)){
+          let label=(m.sign<0?'−':'')+m.p.key;let align=x>w*.75?'right':'left';text(ctx,label,x+(align==='left'?7:-7),y-5,c.fg,align);
+        }
+      }
+      if(!flat){
+        const z=setup(endCanvas,Math.min(300,Math.max(220,endCanvas.getBoundingClientRect().width||240))),ex=z.w/2,ey=z.h/2,rr=Math.min(z.w,z.h)*.39,cc=z.ctx;
+        cc.beginPath();cc.arc(ex,ey,rr,0,Math.PI*2);cc.strokeStyle=c.border;cc.lineWidth=1.2;cc.stroke();
+        path(cc,[[ex-rr,ey],[ex+rr,ey]],c.border);path(cc,[[ex,ey-rr],[ex,ey+rr]],c.border);
+        for(let m of cross){const [a,b]=long?[m.position[1],m.position[2]]:[m.position[0],m.position[1]];shape(cc,ex+a*rr,ey-b*rr,m.p,c,m.sign,isSelected(m.p,m.sign),.7);}
+        text(cc,'R = 1',ex,z.h-7,c.muted);
+      }
+      const anchors=pts.filter(p=>p.anchor).length,ordinary=pts.filter(p=>p.kind==='fraction').length;
+      $('summary').textContent=pts.length.toLocaleString()+' distinct positive values • '+anchors.toLocaleString()+' selected anchors • '+ordinary.toLocaleString()+' ordinary fractions'+(flat?'':(' • '+inside.toLocaleString()+' / '+totalFrac.toLocaleString()+' fractional points strictly inside • min radius '+radialMin.toFixed(5)))+(signs.length===2?' • negative equivalents included':'')+(stride>1?' • ordinary marks visually thinned; counts remain complete':'');
+      if(selected){const m=marks.find(m=>isSelected(m.p,m.sign));if(m){$('detail').textContent=(m.sign<0?'−':'')+m.p.key+' · '+labels[m.p.kind]+' · flat lateral coordinate '+(m.sign*m.p.x).toFixed(6)+(flat?'':(' · radius '+m.radius.toFixed(8)))+(long?' · unwrapped magnitude '+m.p.q.toFixed(7):'');}else $('detail').textContent='Selected point is outside the current display.';}
+      else $('detail').textContent='Tap a plotted point or locate an exact fraction.';
+    }
+    function rebuild(){
+      updateParams();const {opt,source,K,layout,D,start,end}=param;model=PDC.makeModel(opt,source,K,layout);pts=PDC.sample(model,D,end,start);
+      contacts=(param.stage==='half'||param.stage==='full')&&param.method==='anchor'?PDC.axisContacts(model):[];
+      $('axis').hidden=contacts.length===0;
+      if(contacts.length)$('axis-text').textContent=contacts.length+' exact axis contacts for this finite anchor set; first '+contacts[0].key+' (between '+contacts[0].left+' and '+contacts[0].right+').';
+      if(selected&&selected.q>=start&&selected.q<=end&&!pts.some(p=>p.key===selected.key)){
+        let p=selected,anchor=layout==='baseline'?null:model.anchors.byKey.get(p.key);
+        pts.push({...p,x:PDC.lane(p,model.anchors,layout),kind:p.b===1?(p.a===1?'unit':PDC.isPrime[p.a]?'prime':'composite'):anchor?(anchor.reciprocal&&anchor.ratio?'both':anchor.reciprocal?'reciprocal':anchor.family===-1?'left':anchor.family===1?'right':'seed'):'fraction',anchor});
+      }
+      draw();
+    }
+    for(let k of fields)$(k).addEventListener(k==='rotate'?'input':'change',()=>{$('error').textContent='';if(k==='rotate'){updateParams();draw();}else rebuild();});
+    canvas.addEventListener('click',e=>{const b=canvas.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let min=24,choice=null;for(let m of marks){const d=Math.hypot(x-m.screen[0],y-m.screen[1]);if(d<min){min=d;choice=m;}}if(choice){selected={...choice.p,sign:choice.sign};draw();}});
+    $('lookup').addEventListener('submit',e=>{
+      e.preventDefault();const s=$('query').value.trim().replace(/^−/,'-'),m=s.match(/^([+-]?)(\d+)(?:\s*\/\s*(\d+))?$/);
+      if(!m){$('error').textContent='Enter an integer or fraction, e.g. 3/5.';return;}
+      let a=Number(m[2]),b=Number(m[3]||1),sign=m[1]==='-'?-1:1;if(!Number.isSafeInteger(a)||!Number.isSafeInteger(b)||a<1||b<1||a/b>23||a>1e8||b>1e7){$('error').textContent='Use a nonzero rational of magnitude at most 23; denominator at most 10 million.';return;}
+      if(sign<0&&(param.stage==='flat'||param.stage==='half')){$('error').textContent='Select the joined cylinder or longitudinal roll to inspect negative values.';return;}
+      selected={...PDC.rat(a,b),sign};
+      if(selected.q<param.start||selected.q>param.end)$('range').value=selected.q<=1?'0,1':selected.q<=12?'0,12':'0,23';
+      $('error').textContent='';rebuild();
+    });
+    $('axis-button').addEventListener('click',()=>{
+      if(!contacts.length)return;selected={...contacts[0],sign:1};$('query').value=selected.key;
+      if(selected.q<param.start||selected.q>param.end)$('range').value='0,1';rebuild();
+    });
+    const schedule=()=>{if(!drawQueued){drawQueued=true;requestAnimationFrame(draw);}};
+    new ResizeObserver(schedule).observe(root);rebuild();
+  })();
+  </script>
+</div>

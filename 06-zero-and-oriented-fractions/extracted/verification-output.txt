@@ -1,0 +1,21 @@
+{
+  "raw_pairs": 1002000,
+  "oriented_directions": 608928,
+  "projective_classes": 304464,
+  "finite_oriented_directions": 608926,
+  "arithmetic_and_rescaling_checks": 267912,
+  "primes": 664579,
+  "largest_prime": 9999991,
+  "normalized_branch_coordinates": 7974948,
+  "last_angular_error_deg": 5.72958310793301e-06,
+  "prior_contact_values": 14,
+  "boundary_pairs": 16,
+  "compactified_height_evaluations": 2658316,
+  "distributivity_counterexample": {
+    "left": "2/-1",
+    "right": "-2/1",
+    "ordinary_value": -2
+  },
+  "failures": 0
+}
+UI logic passed: presets, transformations, seven representations, prime overlay, both cancellation routes, invalid finite input.

@@ -1,0 +1,321 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PDC Complex Orientation Lab</title><style>
+:root{color-scheme:light dark;--font-size-base:14px;--foreground:light-dark(#1e293b,#e5e7eb);--background:light-dark(#fff,#12161c);--border:light-dark(#b8c3d3,#495364);--muted-foreground:light-dark(#657286,#a1aebf);--viz-series-1:light-dark(#2563eb,#6ea8fe);--viz-series-2:light-dark(#b45309,#f3a64c);--viz-series-3:light-dark(#16803f,#51d88a);--viz-series-4:light-dark(#9333ea,#b88afb)}body{margin:0 auto;max-width:1040px;padding:18px;font:14px system-ui;color:var(--foreground);background:var(--background)}h1{font-size:20px;font-weight:500}h3{font-size:15px;font-weight:500;margin:0 0 8px}.btn,.form-control,.form-select{font:inherit;padding:8px;border:1px solid var(--border);border-radius:6px;box-sizing:border-box;background:var(--background);color:var(--foreground)}.form-range{accent-color:var(--viz-series-1)}.text-small{font-size:12px}.tabular-nums{font-variant-numeric:tabular-nums}.lab-controls{margin-bottom:8px}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--viz-series-1)}@media(max-width:600px){.btn,.form-control,.form-select{min-height:44px;font-size:16px}}
+</style><h1>Prime Distribution Cylinder — Complex Orientation Lab</h1>
+<div id="pdc-phase-lab">
+  <style>
+    #pdc-phase-lab {display:grid;gap:calc(var(--font-size-base,14px)*.8);color:var(--foreground)}
+    #pdc-phase-lab .lab-controls {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:10px}
+    #pdc-phase-lab .lab-control {display:grid;gap:4px;min-width:0}
+    #pdc-phase-lab .lab-panes {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px}
+    #pdc-phase-lab canvas {width:100%;height:300px;display:block}
+    #pdc-phase-lab .lab-actions {display:flex;flex-wrap:wrap;gap:6px}
+    #pdc-phase-lab .lab-legend {display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+    #pdc-phase-lab .lab-legend span {display:flex;align-items:center;gap:5px}
+    #pdc-phase-lab .lab-key {display:inline-block;width:13px;height:3px;background:var(--viz-series-1)}
+    #pdc-phase-lab .lab-selected {min-height:42px}
+    #pdc-phase-lab .lab-phase {display:grid;grid-template-columns:108px minmax(0,1fr);gap:10px;align-items:center}
+    #pdc-phase-lab .lab-phase canvas {height:108px}
+    #pdc-phase-lab select,#pdc-phase-lab input {min-width:0;width:100%}
+  </style>
+  <div class="lab-controls">
+    <label class="lab-control">Quotient (phase separate) <input id="ph-q" class="form-control" value="-5" aria-label="Quotient; fraction, integer, zero or pole"></label>
+    <label class="lab-control">Orientation paths <select id="ph-mode" class="form-select"><option value="twin">Original two negative strands</option><option value="closed" selected>Symmetry-closed eight strands</option><option value="full">Eight strands + real sheets</option><option value="real">Original real sheets only</option></select></label>
+    <label class="lab-control">Height transformation <select id="ph-height" class="form-select"><option value="angular">Angular</option><option value="rational">Rational</option></select></label>
+    <label class="lab-control">View rotation <input id="ph-spin" class="form-range" type="range" min="-180" max="180" value="28"></label>
+  </div>
+  <div class="lab-actions">
+    <button id="ph-plus" type="button" class="btn">+ strand</button><button id="ph-minus" type="button" class="btn">− strand</button><button id="ph-swap" type="button" class="btn">Reciprocal swap</button><button id="ph-neg" type="button" class="btn">Negate quotient</button><button id="ph-zeroi" type="button" class="btn">Add 0/i</button>
+  </div>
+  <div class="lab-phase">
+    <canvas id="ph-phase" role="img" aria-label="Denominator phase circle"></canvas>
+    <div class="lab-control"><label for="ph-angle">Orientation <span id="ph-angleval" class="tabular-nums"></span></label><input id="ph-angle" class="form-range" type="range" min="-180" max="180" value="22"><div id="ph-state" class="lab-selected tabular-nums" aria-live="polite"></div></div>
+  </div>
+  <div class="lab-panes">
+    <section>
+      <h3>Real quotient orientation torus</h3>
+      <canvas id="ph-torus" role="img" aria-label="Three-dimensional projection of the real-quotient orientation torus, phase paths, zero and pole circles"></canvas>
+      <div class="lab-legend text-small"><span><i class="lab-key" style="background:var(--viz-series-1)"></i>Negative paths</span><span><i class="lab-key" style="background:var(--viz-series-2)"></i>Positive paths</span><span><i class="lab-key" style="background:var(--viz-series-3)"></i>Zero circle</span><span><i class="lab-key" style="background:var(--viz-series-4)"></i>Pole circle</span></div>
+    </section>
+    <section>
+      <h3>Inherited PDC positions</h3>
+      <div class="lab-controls">
+        <label class="lab-control">Geometry <select id="ph-stage" class="form-select"><option value="full">Joined upright cylinder</option><option value="long">Longitudinal roll</option><option value="flat">Flat planes</option></select></label>
+        <label class="lab-control">Fraction layout <select id="ph-layout" class="form-select"><option value="split">Split anchors</option><option value="baseline">Baseline</option><option value="center">Centered</option><option value="gates">Gates</option></select></label>
+        <label class="lab-control">Prime ratio option <select id="ph-opt" class="form-select"><option value="1">Option 1</option><option value="2">Option 2</option><option value="3">Option 3</option><option value="4">Option 4</option></select></label>
+        <label class="lab-control">Anchor source <select id="ph-source" class="form-select"><option value="both">Ratios + reciprocals</option><option value="ratios">Ratios only</option><option value="reciprocal">Reciprocals only</option></select></label>
+        <label class="lab-control">Placement <select id="ph-method" class="form-select"><option value="surface">Surface</option><option value="track">Coordinate chords</option><option value="anchor">Anchor chords</option></select></label>
+      </div>
+      <canvas id="ph-pdc" role="img" aria-label="Original PDC sample positions with selected value highlighted"></canvas>
+      <div id="ph-base" class="text-small tabular-nums"></div>
+    </section>
+  </div>
+</div>
+<script>
+/* PDC independent experiment: pure functions, no browser dependency. */
+const PDC = (() => {
+  const gcd=(a,b)=>{a=Math.abs(a);while(b){let t=a%b;a=b;b=t;}return a||1;};
+  function rat(a,b=1){const g=gcd(a,b);a/=g;b/=g;return {a,b,q:a/b,key:b===1?String(a):a+"/"+b};}
+  function primesTo(N){const s=new Uint8Array(N+1);s.fill(1,2);for(let p=2;p*p<=N;p++)if(s[p])for(let j=p*p;j<=N;j+=p)s[j]=0;const P=[];for(let i=2;i<=N;i++)if(s[i])P.push(i);return {P,s};}
+  const {P:primes,s:isPrime}=primesTo(100000);
+  const lanes=new Int8Array(isPrime.length);let pc=0;
+  for(let i=1;i<lanes.length;i++){if(isPrime[i])pc++;else if(i>1)lanes[i]=pc%2===0?-1:1;}
+  const cmp=(u,v)=>u.a*v.b-v.a*u.b;
+  const lower=(arr,r)=>{let l=0,h=arr.length;while(l<h){let m=(l+h)>>1;if(cmp(arr[m],r)<0)l=m+1;else h=m;}return l;};
+  const upper=(arr,r)=>{let l=0,h=arr.length;while(l<h){let m=(l+h)>>1;if(cmp(arr[m],r)<=0)l=m+1;else h=m;}return l;};
+  const half=rat(1,2);
+  const allows=(opt,i)=>opt===1||(opt===2&&i>0)||(opt===3&&i%2===0)||(opt===4&&i%2===1);
+  function makeAnchors(opt,source,K){
+    const byKey=new Map(),add=(r,kind,family,index)=>{
+      let a=byKey.get(r.key);
+      if(!a){a={...r,ratio:false,reciprocal:false,family:0,pairIndex:null};byKey.set(r.key,a);}
+      a[kind]=true;if(kind==='ratio'){a.family=family;a.pairIndex=index;}
+    };
+    if(source!=='reciprocal'){
+      if(allows(opt,0))add(half,'ratio',0,0);
+      for(let i=1;i<K;i++)if(allows(opt,i))add(rat(primes[i-1],primes[i]),'ratio',i%2?1:-1,i);
+    }
+    if(source!=='ratios')for(let i=0;i<K;i++)add(rat(1,primes[i]),'reciprocal',0,null);
+    const sorted=[...byKey.values()].sort(cmp);
+    return {sorted,byKey};
+  }
+  function baseline(r){if(r.b===1)return lanes[r.a];const n=Math.floor(r.q),t=(r.a-n*r.b)/r.b;return (1-t)*lanes[n]+t*lanes[n+1];}
+  // Gate orientation anchored to 1/2: a fixed reference even when not selected.
+  // Immediately above 1/2 = left. Each crossed gate flips sign.
+  function gateLane(r,anchors){
+    if(anchors.byKey.has(r.key))return 0;
+    const A=anchors.sorted;
+    const crossings=cmp(r,half)>=0?lower(A,r)-upper(A,half):upper(A,half)-upper(A,r);
+    return Math.abs(crossings)%2?1:-1;
+  }
+  function lane(r,anchors,layout){
+    if(r.q>=1||layout==='baseline'||layout==='center')return baseline(r);
+    if(layout==='split')return anchors.byKey.get(r.key)?.family||0;
+    return gateLane(r,anchors);
+  }
+  const midpoint=(u,v)=>rat(u.a*v.b+v.a*u.b,2*u.b*v.b);
+  function controls(anchors,layout){
+    let A=[{...rat(0),x:0},...(layout==='baseline'?[]:anchors.sorted.map(a=>({...a,x:layout==='split'?a.family:0}))),{...rat(1),x:0}];
+    if(layout==='gates'){
+      const B=[];for(let j=0;j<A.length-1;j++){B.push(A[j]);const m=midpoint(A[j],A[j+1]);B.push({...m,x:gateLane(m,anchors)});}B.push(A.at(-1));A=B;
+    }
+    return A;
+  }
+  function makeModel(opt,source,K,layout){
+    const anchors=makeAnchors(opt,source,K);
+    return {opt,source,K,layout,anchors,controls:controls(anchors,layout)};
+  }
+  function sample(model,D,end,start=0){
+    const M=new Map();
+    const add=(r)=>{if(r.q>0&&r.q>=start&&r.q<=end)M.set(r.key,r);};
+    for(let n=Math.max(0,Math.floor(start));n<=Math.ceil(end);n++){
+      if(n>0)add(rat(n));
+      for(let d=2;d<=D;d++)for(let k=1;k<d;k++)if(gcd(k,d)===1)add(rat(n*d+k,d));
+    }
+    if(model.layout!=='baseline')for(const a of model.anchors.sorted)add(a);
+    return [...M.values()].sort(cmp).map(r=>{
+      const a=model.layout==='baseline'?undefined:model.anchors.byKey.get(r.key);
+      const kind=r.b===1?(r.a===1?'unit':isPrime[r.a]?'prime':'composite'):a?(a.reciprocal&&a.ratio?'both':a.reciprocal?'reciprocal':a.family===-1?'left':a.family===1?'right':'seed'):'fraction';
+      return {...r,x:lane(r,model.anchors,model.layout),kind,anchor:a||null};
+    });
+  }
+  const A=2.1,d=0.85;
+  function surface(q,x,stage,sign,M){
+    if(stage==='flat')return [sign*x,0,q];
+    if(stage==='long'){
+      const t=2*Math.PI*(q-1)/M;
+      return [sign*(-A+d*x),Math.cos(t),Math.sin(t)];
+    }
+    const t=Math.PI*x/2;
+    return [sign*Math.sin(t),sign*Math.cos(t),q];
+  }
+  const lerp=(a,b,t)=>a.map((v,j)=>v+t*(b[j]-v));
+  function coord(p,model,stage,method,sign=1,M=23){
+    if(stage==='flat'||method==='surface'||p.b===1)return surface(p.q,p.x,stage,sign,M);
+    if(method==='track'){
+      // Linear chord over the wrapped coordinate, leaving the other coordinate intact.
+      if(stage==='long'){const n=Math.floor(p.q);return lerp(surface(n,p.x,stage,sign,M),surface(n+1,p.x,stage,sign,M),p.q-n);}
+      const l=Math.floor(p.x),h=Math.ceil(p.x);if(l===h)return surface(p.q,p.x,stage,sign,M);
+      return lerp(surface(p.q,l,stage,sign,M),surface(p.q,h,stage,sign,M),p.x-l);
+    }
+    // Anchor chords: integers above 1; explicit ratio/reciprocal controls below 1.
+    // Gate intervals use a midpoint side control to preserve the excursion.
+    let u,v;
+    if(p.q>=1){let n=Math.floor(p.q);u={...rat(n),x:lanes[n]};v={...rat(n+1),x:lanes[n+1]};}
+    else{
+      const C=model.controls,j=lower(C,p);
+      if(j<C.length&&cmp(C[j],p)===0)return surface(p.q,C[j].x,stage,sign,M);
+      u=C[j-1];v=C[j];
+    }
+    // Compute the interpolation parameter from exact rational differences.
+    // Convert only the final numerator/denominator to floating point for coordinates.
+    const pa=BigInt(p.a),pb=BigInt(p.b),ua=BigInt(u.a),ub=BigInt(u.b),va=BigInt(v.a),vb=BigInt(v.b);
+    const t=Number((pa*ub-ua*pb)*vb)/Number((va*ub-ua*vb)*pb);
+    return lerp(surface(u.q,u.x,stage,sign,M),surface(v.q,v.x,stage,sign,M),t);
+  }
+  const radius=(p,stage)=>stage==='long'?Math.hypot(p[1],p[2]):Math.hypot(p[0],p[1]);
+  function axisContacts(model){
+    if(model.layout!=='split')return [];
+    const C=model.controls,result=[];
+    for(let i=0;i<C.length-1;i++)if(C[i].x*C[i+1].x===-1){
+      const r=midpoint(C[i],C[i+1]);result.push({...r,left:C[i].key,right:C[i+1].key});
+    }
+    return result;
+  }
+  return {gcd,rat,cmp,primes,isPrime,lanes,allows,makeAnchors,makeModel,sample,lane,baseline,gateLane,controls,surface,coord,radius,axisContacts,A,d};
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports=PDC;
+/* Added coordinates only. The copied PDC module is never mutated. */
+const PhaseLift=(()=>{
+ const TAU=2*Math.PI;
+ const height=(r,map='angular')=>map==='angular'?2*Math.atan(r)/Math.PI:r/(1+r);
+ const angle=(r,map='angular')=>Math.PI*(1-height(r,map));
+ function orientedPair(q,phi){
+  const norm=Math.hypot(q,1);
+  const p=[Math.cos(phi),Math.sin(phi)];
+  return {a:[q/norm*p[0],q/norm*p[1]],b:[p[0]/norm,p[1]/norm]};
+ }
+ function fromT(t,phi){
+  const a=Math.sin(t),b=Math.cos(t),c=Math.cos(phi),s=Math.sin(phi);
+  return {a:[a*c,a*s],b:[b*c,b*s]};
+ }
+ function uv(pair){
+  const {a,b}=pair,k=Math.SQRT1_2;
+  return {u:[k*(b[0]-a[1]),k*(b[1]+a[0])],v:[k*(b[0]+a[1]),k*(b[1]-a[0])]};
+ }
+ function project(pair){
+  const {u,v}=uv(pair),w=1-v[1];
+  return [u[0]/w,u[1]/w,v[0]/w];
+ }
+ const projection=(t,phi)=>project(fromT(t,phi));
+ function bridge(t,sign,branch,antipode,map='angular'){
+  // t=absolute arctan magnitude, exact endpoint parametrization.
+  const h=map==='angular'?2*t/Math.PI:Math.sin(t)/(Math.sin(t)+Math.cos(t));
+  return fromT(sign*t,branch*Math.PI*(1-h)+(antipode?Math.PI:0));
+ }
+ function attach(P,q,point,phi){return {q,base:[...point],phase:[Math.cos(phi),Math.sin(phi)],pair:orientedPair(q,phi)};}
+ function base(state){return [...state.base];}
+ function phases(q,map='angular',mode='closed'){
+  const th=angle(Math.abs(q),map);
+  if(mode==='twin')return q<0?[th,-th]:[0];
+  if(mode==='closed')return [th,-th,Math.PI+th,Math.PI-th];
+  if(mode==='full')return [0,Math.PI,th,-th,Math.PI+th,Math.PI-th];
+  return [0,Math.PI];
+ }
+ return {TAU,height,angle,orientedPair,fromT,uv,project,projection,bridge,attach,base,phases};
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports=PhaseLift;
+(()=>{
+ const root=document.getElementById('pdc-phase-lab'),get=s=>root.querySelector('#ph-'+s);
+ const $=Object.fromEntries(['q','mode','height','spin','plus','minus','swap','neg','zeroi','phase','angle','angleval','state','torus','stage','layout','opt','source','method','pdc','base'].map(x=>[x,get(x)]));
+ const TAU=2*Math.PI,wrap=x=>Math.atan2(Math.sin(x),Math.cos(x));
+ let q=-5,frac=PDC.rat(5),phi=PhaseLift.angle(5);
+ const css=()=>{const temp=document.createElement('span');temp.setAttribute('aria-hidden','true');temp.style.display='none';root.appendChild(temp);const col=k=>{temp.style.color='var('+k+')';return getComputedStyle(temp).color};const colors={fg:col('--foreground'),muted:col('--muted-foreground'),border:col('--border'),s:[1,2,3,4].map(n=>col('--viz-series-'+n))};temp.remove();return colors};
+ function parse(){
+  const s=$.q.value.trim().toLowerCase();
+  if(s==='pole'||s==='1/0'||s==='-1/0'){q=Infinity;frac=null;if(s==='-1/0')phi=Math.PI;else if(s==='1/0')phi=0;return true}
+  const m=s.match(/^([+-]?\d+)(?:\s*\/\s*([+-]?\d+))?$/);
+  if(!m)return false;
+  const a=Number(m[1]),b=m[2]?Number(m[2]):1;
+  if(!Number.isSafeInteger(a)||!Number.isSafeInteger(b)||b===0||Math.abs(a)>99999||Math.abs(b)>99999)return false;
+  q=a/b;frac=PDC.rat(Math.abs(a),Math.abs(b));if(a===0&&m[2])phi=b<0?Math.PI:0;return true
+ }
+ function qtext(){return !Number.isFinite(q)?'pole':(q<0?'-':'')+frac.key}
+ function setup(canvas){
+  const box=canvas.getBoundingClientRect(),w=Math.max(10,box.width),h=Math.max(10,box.height),d=Math.min(window.devicePixelRatio||1,2);
+  if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);}
+  const c=canvas.getContext('2d');c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);return{c,w,h}
+ }
+ function camera(w,h,scale,az,elev,center=[0,0,0]){
+  const ca=Math.cos(az),sa=Math.sin(az),ce=Math.cos(elev),se=Math.sin(elev);
+  return p=>{const x=p[0]-center[0],y=p[1]-center[1],z=p[2]-center[2],X=ca*x-sa*y,Y=sa*x+ca*y;return [w/2+scale*X,h/2-scale*(ce*z-se*Y),ce*Y+se*z]}
+ }
+ function line(c,points,color,width,opacity=1){
+  c.beginPath();points.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.strokeStyle=color;c.globalAlpha=opacity;c.lineWidth=width;c.stroke();c.globalAlpha=1
+ }
+ function disk(c,p,r,color,alpha=1){c.beginPath();c.arc(p[0],p[1],r,0,TAU);c.fillStyle=color;c.globalAlpha=alpha;c.fill();c.globalAlpha=1}
+ function outline(c,p,r,color,width=2){c.beginPath();c.arc(p[0],p[1],r,0,TAU);c.strokeStyle=color;c.lineWidth=width;c.stroke()}
+ function sequence(f,n=180){return Array.from({length:n+1},(_,i)=>f(i/n))}
+ function torusDraw(C){
+  const {c,w,h}=setup($.torus),az=Number($.spin.value)*Math.PI/180,cam=camera(w,h,Math.min(w,h)*.185,az,.50);
+  const uv=(a,b)=>{const den=Math.SQRT2-Math.sin(b);return [Math.cos(a)/den,Math.sin(a)/den,Math.cos(b)/den]};
+  const segments=[];
+  function path(points,color,width,alpha){
+   const p=points.map(cam);for(let k=1;k<p.length;k++)segments.push({p:[p[k-1],p[k]],z:(p[k-1][2]+p[k][2])/2,color,width,alpha});
+  }
+  for(let i=0;i<16;i++){const a=TAU*i/16;path(sequence(t=>uv(a,t*TAU),120),C.border,.7,.55);path(sequence(t=>uv(t*TAU,a),120),C.border,.7,.55)}
+  const drawBridge=(sign,branch,anti)=>path(sequence(t=>PhaseLift.project(PhaseLift.bridge(t*Math.PI/2,sign,branch,anti,$.height.value)),220),C.s[sign===-1?0:1],anti?1.4:2.2,anti?.8:1);
+  if($.mode.value==='twin'){drawBridge(-1,1,false);drawBridge(-1,-1,false)}
+  if($.mode.value==='closed'||$.mode.value==='full')for(const sign of [-1,1])for(const branch of [-1,1])for(const anti of [false,true])drawBridge(sign,branch,anti);
+  if($.mode.value==='real'||$.mode.value==='full')for(const sign of [-1,1])for(const p of [0,Math.PI])path(sequence(t=>PhaseLift.projection(sign*t*Math.PI/2,p)),C.s[sign===-1?0:1],1.5,.6);
+  path(sequence(t=>PhaseLift.projection(0,t*TAU)),C.s[2],2.8,1);
+  path(sequence(t=>PhaseLift.projection(Math.PI/2,t*TAU)),C.s[3],2.8,1);
+  for(const s of segments.sort((a,b)=>a.z-b.z))line(c,s.p,s.color,s.width,s.alpha);
+  const point=cam(PhaseLift.projection(Number.isFinite(q)?Math.atan(q):Math.PI/2,phi));
+  disk(c,point,5,C.fg);outline(c,point,8,C.fg,1.6)
+ }
+ function phaseDraw(C){
+  const {c,w,h}=setup($.phase),p=[w/2,h/2],r=Math.min(w,h)*.35;
+  outline(c,p,r,C.border,1.2);
+  for(let j=0;j<4;j++){
+   const a=j*Math.PI/2,x=p[0]+r*Math.cos(a),y=p[1]-r*Math.sin(a);disk(c,[x,y],2.6,C.muted);
+   c.font='12px system-ui';c.fillStyle=C.fg;c.textAlign='center';c.textBaseline='middle';c.fillText(['1','i','−1','−i'][j],p[0]+(r+12)*Math.cos(a),p[1]-(r+12)*Math.sin(a))
+  }
+  const a=[p[0]+r*Math.cos(phi),p[1]-r*Math.sin(phi)];line(c,[p,a],C.s[3],2);disk(c,a,4,C.s[3])
+ }
+ function pdcDraw(C){
+  const {c,w,h}=setup($.pdc),stage=$.stage.value,method=$.method.value,layout=$.layout.value,M=23;
+  const m=PDC.makeModel(Number($.opt.value),$.source.value,32,layout);
+  const end=Math.max(23,Number.isFinite(q)?Math.min(99999,Math.ceil(Math.abs(q))):23),az=stage==='flat'?0:Number($.spin.value)*Math.PI/180;
+  const norm=p=>stage==='long'?[p[0]*.75,p[1],p[2]]:stage==='flat'?[p[0]*.85,p[1],(p[2]/end-.5)*3]:[p[0],p[1],(p[2]/end-.5)*3];
+  const cam=camera(w,h,Math.min(w,h)*(stage==='long'?.24:.25),az,stage==='flat'?0:.39);
+  const to=p=>cam(norm(p)),g=C.border;
+  if(stage==='full'){
+   for(let i=0;i<=8;i++){const z=end*i/8;line(c,sequence(t=>to([Math.cos(t*TAU),Math.sin(t*TAU),z]),90),g,.65,.65)}
+   for(let i=0;i<8;i++){const a=i*TAU/8;line(c,[to([Math.cos(a),Math.sin(a),0]),to([Math.cos(a),Math.sin(a),end])],g,.7,.65)}
+  }else if(stage==='long'){
+   for(const sign of [-1,1])for(const x of [-1,0,1])line(c,sequence(t=>to([sign*(-PDC.A+PDC.d*x),Math.cos(TAU*t),Math.sin(TAU*t)])),g,.8,.7)
+  }else {
+   for(const x of [-1,0,1])line(c,[to([x,0,0]),to([x,0,end])],g,.8,.7)
+  }
+  const pts=[];
+  // Original coordinates, not compactified; only the finite displayed sample is thinned.
+  for(const p of PDC.sample(m,8,Math.min(23,end)).filter(x=>x.b===1||x.anchor)){
+   for(const s of [-1,1]){
+    const xy=to(PDC.coord(p,m,stage,method,s,M));
+    pts.push({xy,s,p});
+   }
+  }
+  for(const {xy,s,p} of pts.sort((a,b)=>a.xy[2]-b.xy[2])){
+   disk(c,xy,p.kind==='prime'?3.2:p.b===1?2.4:1.7,C.s[s<0?0:1],p.b===1?.9:.65);
+  }
+  if(Number.isFinite(q)&&q!==0&&frac&&frac.q<99999){
+   const p={...frac,x:PDC.lane(frac,m.anchors,layout)},base=PDC.coord(p,m,stage,method,q<0?-1:1,M),xy=to(base);
+   disk(c,xy,5,C.fg);outline(c,xy,8,C.fg);
+   $.base.textContent='Original coordinate: ('+base.map(x=>(Math.abs(x)<1e-10?0:x).toFixed(3)).join(', ')+')';
+  }else $.base.textContent='No original PDC assignment for this boundary expression.';
+ }
+ function render(){
+  const C=css();phi=wrap(phi);$.angle.value=String(Math.round(phi*180/Math.PI));$.angleval.textContent=(phi*180/Math.PI).toFixed(1)+'°';
+  const k=Math.abs(Math.abs(phi)-Math.PI)<1e-8?'pole':Math.tan(phi/2).toPrecision(5);
+  $.state.textContent=(Number.isFinite(q)?'Value: '+qtext():'Formal pole direction; no quotient')+' · Phase coordinate: '+k;
+  torusDraw(C);phaseDraw(C);pdcDraw(C)
+ }
+ function synchronize(){ $.q.value=qtext();render() }
+ $.q.addEventListener('change',()=>{if(parse()){ $.q.removeAttribute('aria-invalid');render()}else{$.q.setAttribute('aria-invalid','true');$.state.textContent='Enter a signed integer, fraction, zero, or pole.'}});
+ $.angle.addEventListener('input',()=>{phi=Number($.angle.value)*Math.PI/180;render()});
+ for(const x of ['mode','height','spin','stage','layout','opt','source','method'])$[x].addEventListener(x==='spin'?'input':'change',render);
+ $.plus.addEventListener('click',()=>{if(Number.isFinite(q)){phi=PhaseLift.angle(Math.abs(q),$.height.value)}else phi=0;render()});
+ $.minus.addEventListener('click',()=>{if(Number.isFinite(q)){phi=-PhaseLift.angle(Math.abs(q),$.height.value)}else phi=0;render()});
+ $.swap.addEventListener('click',()=>{
+  if(!Number.isFinite(q)){q=0;frac=PDC.rat(0)}else if(q===0){q=Infinity;frac=null}else{if(q<0)phi+=Math.PI;const sign=q<0?-1:1;frac=PDC.rat(frac.b,frac.a);q=sign*frac.q}
+  synchronize()
+ });
+ $.neg.addEventListener('click',()=>{if(!Number.isFinite(q))phi+=Math.PI;else q=-q;synchronize()});
+ $.zeroi.addEventListener('click',()=>{if(Number.isFinite(q)){phi+=Math.PI/2;render()}});
+ if(typeof ResizeObserver!=='undefined')new ResizeObserver(render).observe(root);
+ if(typeof MutationObserver!=='undefined')new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['class','style','data-theme']});
+ render();
+})();
+</script>
+
+</html>

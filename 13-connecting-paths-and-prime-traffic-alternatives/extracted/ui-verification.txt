@@ -1,0 +1,1 @@
+PASSED: mathematical endpoint/gap controls, patterns, interior zero winding, formal pole/zero endpoints, 12 UI inputs, valid and invalid operand handling; 126972 mocked drawing operations. Live Chromium unavailable; browser rendering is not certified.

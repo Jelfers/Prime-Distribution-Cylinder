@@ -1,0 +1,76 @@
+{
+  "real_bound": 12,
+  "real_oriented_rays": 366,
+  "real_binary_checks": 535092,
+  "real_distributivity_triples": 49027896,
+  "real_orientation_mismatches": 24513948,
+  "real_numeric_mismatches": 0,
+  "real_regions": [
+    {
+      "sector": "negative quotient / negative denominator",
+      "multipliers": 91,
+      "triples": 12189996,
+      "orientation_mismatches": 12189996,
+      "rate": 1.0
+    },
+    {
+      "sector": "negative quotient / positive denominator",
+      "multipliers": 91,
+      "triples": 12189996,
+      "orientation_mismatches": 0,
+      "rate": 0.0
+    },
+    {
+      "sector": "positive quotient / negative denominator",
+      "multipliers": 91,
+      "triples": 12189996,
+      "orientation_mismatches": 12189996,
+      "rate": 1.0
+    },
+    {
+      "sector": "positive quotient / positive denominator",
+      "multipliers": 91,
+      "triples": 12189996,
+      "orientation_mismatches": 0,
+      "rate": 0.0
+    },
+    {
+      "sector": "zero quotient / negative denominator",
+      "multipliers": 1,
+      "triples": 133956,
+      "orientation_mismatches": 133956,
+      "rate": 1.0
+    },
+    {
+      "sector": "zero quotient / positive denominator",
+      "multipliers": 1,
+      "triples": 133956,
+      "orientation_mismatches": 0,
+      "rate": 0.0
+    }
+  ],
+  "complex_gaussian_component_bound": 1,
+  "complex_raw_finite_pairs": 72,
+  "complex_distributivity_triples": 373248,
+  "complex_orientation_mismatches": 326592,
+  "complex_numeric_mismatches": 0,
+  "complex_zero_checks": 1152,
+  "bridge_checks": [
+    {
+      "height": "rational",
+      "magnitudes": 10001,
+      "start_error": 3.296924395766995e-12,
+      "end_error": 3.296842086097954e-12,
+      "max_swap_error": 7.550332863779066e-16
+    },
+    {
+      "height": "arctan",
+      "magnitudes": 10001,
+      "start_error": 2.2359393388963276e-12,
+      "end_error": 2.235705750685982e-12,
+      "max_swap_error": 8.005932084973443e-16
+    }
+  ],
+  "imaginary_extension": "complex numerator and denominator; positive real scaling",
+  "failed_assertions": 0
+}

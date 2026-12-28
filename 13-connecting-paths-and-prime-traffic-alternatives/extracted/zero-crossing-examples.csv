@@ -1,0 +1,10 @@
+model,beta,n,negative_operand,zero_t,phase_turn,wound_phase_turn,gap
+original,0,2,-4,1/2,13/60,43/60,2
+original,1,2,-4,1/2,577/2040,1597/2040,2
+original,2,2,-4,1/2,10889/34680,28229/34680,2
+alternative_1,0,2,-4,1/2,11/120,71/120,2
+alternative_1,1,2,-4,1/2,17/120,77/120,2
+alternative_1,2,2,-4,1/2,109/600,409/600,2
+alternative_2,0,2,-4,1/2,11/120,71/120,2
+alternative_2,1,2,-4,1/2,17/120,77/120,2
+alternative_2,2,2,-4,1/2,109/600,409/600,2

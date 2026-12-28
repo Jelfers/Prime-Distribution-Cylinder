@@ -1,0 +1,51 @@
+{
+  "settings": 222,
+  "reduced_upper_magnitudes": 11230,
+  "exact_branch_period_pairs": 2493060,
+  "reciprocal_phase_checks": 4986120,
+  "aggregate": {
+    "inherited_discrete beta=0": {
+      "branch_period_different": 199811,
+      "different_with_equal_lanes": 0,
+      "prime_upper_expected": 1591,
+      "prime_lower_expected": 1473,
+      "prime_lower_different": 118
+    },
+    "inherited_discrete beta=1": {
+      "branch_period_different": 191866,
+      "different_with_equal_lanes": 0,
+      "prime_upper_expected": 1591,
+      "prime_lower_expected": 1333,
+      "prime_lower_different": 258
+    },
+    "inherited_discrete beta=2": {
+      "branch_period_different": 191866,
+      "different_with_equal_lanes": 0,
+      "prime_upper_expected": 1591,
+      "prime_lower_expected": 1333,
+      "prime_lower_different": 258
+    },
+    "continuous_controls beta=0": {
+      "branch_period_different": 268722,
+      "different_with_equal_lanes": 0,
+      "prime_upper_expected": 1591,
+      "prime_lower_expected": 1248,
+      "prime_lower_different": 343
+    },
+    "continuous_controls beta=1": {
+      "branch_period_different": 240568,
+      "different_with_equal_lanes": 0,
+      "prime_upper_expected": 1591,
+      "prime_lower_expected": 1248,
+      "prime_lower_different": 343
+    },
+    "continuous_controls beta=2": {
+      "branch_period_different": 236357,
+      "different_with_equal_lanes": 0,
+      "prime_upper_expected": 1591,
+      "prime_lower_expected": 1247,
+      "prime_lower_different": 344
+    }
+  },
+  "errors": 0
+}

@@ -1,0 +1,5 @@
+expression,reciprocal,flip_numerator,flip_denominator,half_turn,clockwise_quarter_turn
+0/1,1/0,0/1,0/-1,0/-1,1/0
+1/0,0/1,-1/0,1/0,-1/0,0/-1
+0/-1,-1/0,0/-1,0/1,0/1,-1/0
+-1/0,0/-1,1/0,-1/0,1/0,0/1

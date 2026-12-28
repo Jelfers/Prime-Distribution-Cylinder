@@ -1,0 +1,10 @@
+model,beta,upper_integer,interior_crossings,distinct_zero_phases,distinct_zero_phases_alternate_lift,antipodal_at_halfway
+original,0,192,18336,18327,18328,96
+original,1,192,18336,18336,18336,96
+original,2,192,18336,18336,18336,96
+alternative_1,0,192,18336,18326,18334,96
+alternative_1,1,192,18336,18327,18333,96
+alternative_1,2,192,18336,18330,18336,96
+alternative_2,0,192,18336,18326,18331,96
+alternative_2,1,192,18336,18329,18335,96
+alternative_2,2,192,18336,18330,18336,96

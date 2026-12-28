@@ -1,0 +1,17 @@
+first,second,formal_sum,formal_product,sum_has_direction,product_has_direction
+0/1,0/1,0/1,0/1,True,True
+0/1,1/0,1/0,0/0,True,False
+0/1,0/-1,0/-1,0/-1,True,True
+0/1,-1/0,-1/0,0/0,True,False
+1/0,0/1,1/0,0/0,True,False
+1/0,1/0,0/0,1/0,False,True
+1/0,0/-1,-1/0,0/0,True,False
+1/0,-1/0,0/0,-1/0,False,True
+0/-1,0/1,0/-1,0/-1,True,True
+0/-1,1/0,-1/0,0/0,True,False
+0/-1,0/-1,0/1,0/1,True,True
+0/-1,-1/0,1/0,0/0,True,False
+-1/0,0/1,-1/0,0/0,True,False
+-1/0,1/0,0/0,-1/0,False,True
+-1/0,0/-1,1/0,0/0,True,False
+-1/0,-1/0,0/0,1/0,False,True

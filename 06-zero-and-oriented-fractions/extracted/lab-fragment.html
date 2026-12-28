@@ -1,0 +1,153 @@
+<div id="pdc-zero-lab">
+  <style>
+    #pdc-zero-lab{display:grid;gap:calc(var(--font-size-base)*.8)}
+    #pdc-zero-lab .pair-fields{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+    #pdc-zero-lab label{display:block}
+    #pdc-zero-lab select,#pdc-zero-lab input{width:100%}
+    #pdc-zero-lab .actions{display:flex;flex-wrap:wrap;gap:7px}
+    #pdc-zero-lab .plot svg{display:block;width:100%;overflow:visible}
+    #pdc-zero-lab .plot text{font-size:12px;fill:var(--foreground)}
+    #pdc-zero-lab .plot .secondary{fill:var(--muted-foreground)}
+    #pdc-zero-lab .plot .zero{fill:var(--viz-series-1)}
+    #pdc-zero-lab .plot .pole{fill:var(--viz-series-2)}
+    #pdc-zero-lab .plot .oppositezero{fill:var(--viz-series-3)}
+    #pdc-zero-lab .plot .chosen{fill:var(--foreground)}
+    #pdc-zero-lab .detail{min-height:2.7em}
+    #pdc-zero-lab [hidden]{display:none!important}
+  </style>
+  <h3>Oriented fraction geometry</h3>
+  <div class="pair-fields">
+    <div><label class="form-label" for="pdc-z-a">Numerator</label><input class="form-control" id="pdc-z-a" type="number" min="-10000000" max="10000000" step="1" value="0"></div>
+    <div><label class="form-label" for="pdc-z-b">Denominator</label><input class="form-control" id="pdc-z-b" type="number" min="-10000000" max="10000000" step="1" value="1"></div>
+  </div>
+  <div class="actions" id="pdc-z-presets">
+    <button type="button" class="btn" data-pair="0,1">0/1</button>
+    <button type="button" class="btn" data-pair="1,0">1/0</button>
+    <button type="button" class="btn" data-pair="0,-1">0/−1</button>
+    <button type="button" class="btn" data-pair="-1,0">−1/0</button>
+    <button type="button" class="btn" data-pair="0,0">0/0</button>
+  </div>
+  <div class="actions" id="pdc-z-transforms">
+    <button type="button" class="btn" data-op="reciprocal">Reciprocal</button>
+    <button type="button" class="btn" data-op="num">Flip numerator</button>
+    <button type="button" class="btn" data-op="den">Flip denominator</button>
+    <button type="button" class="btn" data-op="quarter">Quarter-turn</button>
+    <button type="button" class="btn" data-op="half">Half-turn</button>
+  </div>
+  <div class="pair-fields">
+    <div><label class="form-label" for="pdc-z-mode">Geometric representation</label><select class="form-select" id="pdc-z-mode"><option value="raw">Raw pair plane</option><option value="L2" selected>Circle (Euclidean norm)</option><option value="L1">Diamond (sum of coordinates)</option><option value="Linf">Square (max coordinate)</option><option value="projective">Antipodes identified</option><option value="pdc-rational">PDC ridges · rational height</option><option value="pdc-arctan">PDC ridges · angular height</option></select></div>
+    <div><label class="form-label" for="pdc-z-prime">Prime approach sample</label><select class="form-select" id="pdc-z-prime"><option value="0">Hide prime overlay</option><option value="2">2</option><option value="3">3</option><option value="5">5</option><option value="23" selected>23</option><option value="101">101</option><option value="9973">9,973</option><option value="9999991">9,999,991</option></select></div>
+  </div>
+  <div id="pdc-z-plot" class="plot"></div>
+  <div class="detail" aria-live="polite" id="pdc-z-detail"></div>
+  <div class="text-small" aria-live="polite" id="pdc-z-prime-detail"></div>
+  <div class="text-small text-destructive" role="alert" id="pdc-z-error"></div>
+  <hr>
+  <h3>Cancellation of two finite fractions</h3>
+  <div class="pair-fields">
+    <div><label class="form-label" for="pdc-z-ca">Numerator</label><input class="form-control" id="pdc-z-ca" type="number" min="-10000000" max="10000000" step="1" value="43"></div>
+    <div><label class="form-label" for="pdc-z-cb">Nonzero denominator</label><input class="form-control" id="pdc-z-cb" type="number" min="-10000000" max="10000000" step="1" value="66"></div>
+  </div>
+  <div class="actions" id="pdc-z-cancel-mode">
+    <button type="button" class="btn" data-cancel="num" aria-pressed="true">Opposite numerator</button>
+    <button type="button" class="btn" data-cancel="den" aria-pressed="false">Opposite denominator</button>
+  </div>
+  <div class="card" aria-live="polite">
+    <div id="pdc-z-cancel-result"></div>
+    <div class="text-small text-muted" id="pdc-z-cancel-note"></div>
+  </div>
+  <button class="btn" id="pdc-z-show-cancel" type="button">Show resulting orientation above</button>
+  <script>
+  (() => {
+    const root=document.getElementById('pdc-zero-lab'),$=id=>root.querySelector('#pdc-z-'+id),ns='http://www.w3.org/2000/svg';
+    const svgEl=(name,attrs={},content='')=>{const e=document.createElementNS(ns,name);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));if(content)e.textContent=content;return e;};
+    const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){let u=a%b;a=b;b=u;}return a;};
+    const reduce=(a,b)=>{let g=gcd(a,b);return g?[a/g,b/g]:[0,0];};
+    const fmt=(a,b)=>String(a).replace(/^-/,'−')+'/'+String(b).replace(/^-/,'−');
+    const read=(key)=>{const s=$(key).value;if(s.trim()==='')return NaN;const n=Number(s);return Number.isSafeInteger(n)&&Math.abs(n)<=10000000?n:NaN;};
+    const boundary=[{a:0,b:1,label:'0/1',kind:'zero'},{a:1,b:0,label:'1/0',kind:'pole'},{a:0,b:-1,label:'0/−1',kind:'oppositezero'},{a:-1,b:0,label:'−1/0',kind:'pole'}];
+    let cancelMode='num',cancelResult=[0,1];
+    const transform=(a,b,op)=>({reciprocal:[b,a],num:[-a,b],den:[a,-b],quarter:[b,-a],half:[-a,-b]})[op];
+    const setPair=(a,b)=>{$('a').value=String(a);$('b').value=String(b);draw();};
+    function point(a,b,mode){
+      if(!a&&!b)return [0,0];
+      if(mode==='raw')return [a,b];
+      if(mode==='projective'){let r=Math.hypot(a,b),u=a/r,v=b/r;return [u*u-v*v,2*u*v];}
+      const d=mode==='L1'?Math.abs(a)+Math.abs(b):mode==='Linf'?Math.max(Math.abs(a),Math.abs(b)):Math.hypot(a,b);
+      return [a/d,b/d];
+    }
+    function draw(){
+      let a=read('a'),b=read('b'),p=Number($('prime').value),mode=$('mode').value;
+      if(!Number.isFinite(a)||!Number.isFinite(b)){$('error').textContent='Use integers from −10,000,000 to 10,000,000.';return;} $('error').textContent='';
+      const plot=$('plot'),w=Math.max(280,Math.round(plot.getBoundingClientRect().width||360)),h=Math.min(430,Math.max(310,w*.9)),cx=w/2,cy=h/2,scale=Math.min(w/2-61,h/2-52);
+      const max=mode==='raw'?Math.max(1,Math.abs(a),Math.abs(b),p):1;
+      const coord=(x,y)=>[cx+x/max*scale,cy-y/max*scale];
+      const screen=(a,b)=>coord(...point(a,b,mode));
+      const svg=svgEl('svg',{viewBox:'0 0 '+w+' '+h,width:w,height:h,role:'img','aria-label':'Ordered numerator and denominator directions and prime limit locations'});
+      const line=(p,q)=>svg.append(svgEl('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:'var(--border)','stroke-width':1}));
+      const txt=(s,x,y,anchor='middle',cls='')=>svg.append(svgEl('text',{x,y,'text-anchor':anchor,class:cls},s));
+      if(mode.startsWith('pdc-')){
+        const top=45,bottom=h-44,rx=Math.min(w*.26,110),height=bottom-top,xx=sign=>cx-sign*rx;
+        const H=q=>mode==='pdc-rational'?q/(1+q):2*Math.atan(q)/Math.PI;
+        const located=(a,b)=>{if(!a&&!b)return null;const sign=!a?Math.sign(b):!b?Math.sign(a):Math.sign(a*b);return [xx(sign),bottom-height*(b===0?1:H(Math.abs(a/b)))];};
+        for(const yy of [top,bottom])svg.append(svgEl('ellipse',{cx,cy:yy,rx,ry:12,stroke:'var(--border)',fill:'none','stroke-width':1.4}));
+        for(const sign of [1,-1])line([xx(sign),top],[xx(sign),bottom]);
+        line([cx-rx,bottom-height/2],[cx+rx,bottom-height/2]);
+        txt('Positive ridge',xx(1),17);txt('Negative ridge',xx(-1),17);
+        txt('Magnitude 1',cx,bottom-height/2-8,'middle','secondary');
+        for(const t of boundary){let [x,y]=located(t.a,t.b);svg.append(svgEl('circle',{cx:x,cy:y,r:5,class:t.kind}));txt(t.label,x,y<top+5?y-15:y+27);}
+        if(p)for(const t of [{a:p,b:1,k:2},{a:1,b:p,k:1},{a:-p,b:1,k:2},{a:1,b:-p,k:3}]){const [x,y]=located(t.a,t.b);svg.append(svgEl('circle',{cx:x,cy:y,r:7,fill:'none',stroke:'var(--viz-series-'+t.k+')','stroke-width':2}));}
+        const selected=located(a,b);
+        if(selected)svg.append(svgEl('circle',{cx:selected[0],cy:selected[1],r:9,fill:'none',stroke:'var(--foreground)','stroke-width':1.8}));
+        else txt('0/0: no ridge position',cx,cy+18);
+        plot.replaceChildren(svg);
+        $('detail').textContent=fmt(a,b)+' · '+(!selected?'no quotient or ridge position':b===0?'formal pole boundary, ordinary division undefined':a===0?'ordinary zero, selected boundary orientation':'signed quotient '+(a/b).toPrecision(8)+' · compact height '+H(Math.abs(a/b)).toFixed(8))+' · centered-ridge probe only';
+        $('prime-detail').textContent=(p?'Prime '+p.toLocaleString()+': heights '+H(p).toFixed(8)+' and '+H(1/p).toFixed(8)+' sum to 1. ':'')+'This is a separate signed-magnitude projection of the two centered ridges, not a global map preserving all pair orientations.';
+        return;
+      }
+      line([cx-scale-13,cy],[cx+scale+13,cy]);line([cx,cy-scale-13],[cx,cy+scale+13]);
+      if(mode==='L2'||mode==='projective')svg.append(svgEl('circle',{cx,cy,r:scale,fill:'none',stroke:'var(--border)','stroke-width':1.5}));
+      if(mode==='L1'||mode==='Linf'){
+        const corners=mode==='L1'?[[1,0],[0,1],[-1,0],[0,-1]]:[[1,1],[-1,1],[-1,-1],[1,-1]];
+        svg.append(svgEl('polygon',{points:corners.map(v=>coord(...v).join(',')).join(' '),stroke:'var(--border)','stroke-width':1.5,fill:'none'}));
+      }
+      if(mode==='raw'){
+        txt('Numerator a',w-6,cy+20,'end','secondary');txt('Denominator b',cx,17,'middle','secondary');txt('Raw display scale ±'+max,cx,h-8,'middle','secondary');
+      }
+      let B=mode==='projective'?[{a:0,b:1,label:'0/±1',kind:'zero'},{a:1,b:0,label:'±1/0',kind:'pole'}]:boundary;
+      for(const t of B){const [x,y]=screen(t.a,t.b);svg.append(svgEl('circle',{cx:x,cy:y,r:4.8,class:t.kind}));
+        if(mode==='raw'&&max>4)continue;
+        txt(t.label,x+(Math.abs(y-cy)<5?(x<cx?-11:11):0),y+(Math.abs(y-cy)<5?4:(y<cy?-14:20)),Math.abs(y-cy)<5?(x<cx?'end':'start'):'middle');
+      }
+      if(p){
+        const branch=[{a:p,b:1,kind:'pole'},{a:1,b:p,kind:'zero'},{a:-p,b:1,kind:'pole'},{a:1,b:-p,kind:'oppositezero'}];
+        for(const t of branch){const [x,y]=screen(t.a,t.b);svg.append(svgEl('circle',{cx:x,cy:y,r:6.7,fill:'none',stroke:'var(--viz-series-'+(t.kind==='zero'?1:t.kind==='oppositezero'?3:2)+')','stroke-width':2}));}
+      }
+      const [x,y]=screen(a,b);
+      svg.append(svgEl('circle',{cx:x,cy:y,r:8,fill:'none',stroke:'var(--foreground)','stroke-width':1.8}));
+      if(!a&&!b){txt('0/0: no direction',cx,cy+24);}
+      else if(mode==='raw'&&max>4){txt(fmt(a,b),Math.max(36,Math.min(w-36,x)),y<24?y+22:y-13);}
+      plot.replaceChildren(svg);
+      let [ra,rb]=reduce(a,b);
+      $('detail').textContent=fmt(a,b)+' · '+(!a&&!b?'origin; no quotient or direction':b===0?'pole direction; ordinary division undefined':(a===0?'ordinary value 0 · '+(b>0?'positive denominator direction':'negative denominator direction'):'ordinary value '+(ra/rb).toPrecision(8)))+' · '+(a||b?'oriented reduced pair '+fmt(ra,rb):'normalization unavailable');
+      $('prime-detail').textContent=p?('Prime '+p.toLocaleString()+': '+(Math.atan(1/p)*180/Math.PI).toFixed(8)+'° from each boundary in the Euclidean pair plane. Hollow colored marks show the four prime-derived pairs. '+(mode==='projective'?'Opposite orientations collapse to one.':'Black/foreground ring is the selected pair.')):'';
+    }
+    function cancel(){
+      let a=read('ca'),b=read('cb');
+      if(!Number.isFinite(a)||!Number.isFinite(b)||b===0){$('cancel-result').textContent='Choose a finite fraction with a nonzero denominator.';$('cancel-note').textContent='';$('show-cancel').disabled=true;return;}
+      const c=cancelMode==='num'?-a:a,d=cancelMode==='num'?b:-b;
+      let A=a*d+c*b,B=b*d;cancelResult=reduce(A,B);
+      $('cancel-result').textContent=fmt(a,b)+' + '+fmt(c,d)+' = '+fmt(A,B)+' → '+fmt(...cancelResult);
+      $('cancel-note').textContent='The ordinary sum is zero in both cases. Retaining the denominator orientation distinguishes the two formal result pairs.';
+      $('show-cancel').disabled=false;
+    }
+    for(const e of $('presets').querySelectorAll('[data-pair]'))e.addEventListener('click',()=>setPair(...e.dataset.pair.split(',').map(Number)));
+    for(const e of $('transforms').querySelectorAll('[data-op]'))e.addEventListener('click',()=>{const a=read('a'),b=read('b');if(Number.isFinite(a)&&Number.isFinite(b))setPair(...transform(a,b,e.dataset.op));});
+    for(const k of ['a','b','mode','prime'])$(k).addEventListener('change',draw);
+    for(const k of ['ca','cb'])$(k).addEventListener('change',cancel);
+    for(const e of $('cancel-mode').querySelectorAll('[data-cancel]'))e.addEventListener('click',()=>{cancelMode=e.dataset.cancel;for(const v of $('cancel-mode').querySelectorAll('[data-cancel]'))v.setAttribute('aria-pressed',String(v===e));cancel();});
+    $('show-cancel').addEventListener('click',()=>{setPair(...cancelResult);});
+    new ResizeObserver(draw).observe(root);draw();cancel();
+  })();
+  </script>
+</div>

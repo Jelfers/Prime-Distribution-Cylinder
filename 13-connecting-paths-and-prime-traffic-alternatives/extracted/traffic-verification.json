@@ -1,0 +1,99 @@
+{
+  "N": 1000000,
+  "prime_count": 78498,
+  "traffic": {
+    "original": {
+      "left": 458755,
+      "center": 78499,
+      "right": 462746,
+      "signed_lane_sum": 3991,
+      "absolute_quarter_turns": 156993,
+      "turn_formula_checks": 999997
+    },
+    "alternative_1": {
+      "left": 39250,
+      "center": 921502,
+      "right": 39248,
+      "signed_lane_sum": -2,
+      "absolute_quarter_turns": 156994,
+      "turn_formula_checks": 999998
+    },
+    "alternative_2": {
+      "left": 39249,
+      "center": 921502,
+      "right": 39249,
+      "signed_lane_sum": 0,
+      "absolute_quarter_turns": 156996,
+      "turn_formula_checks": 999999
+    }
+  },
+  "prime_reversal_checks_each_alternative": 78496,
+  "signed_lane_complement_checks": 999999,
+  "exact_unique_lane_period_comparisons": 6235488,
+  "labeled_integer_return_period_cases": 9000000,
+  "maxima": {
+    "original": {
+      "0": {
+        "period": "2000002",
+        "n": 1000000
+      },
+      "1": {
+        "period": "1000001000001000001",
+        "n": 1000000
+      },
+      "2": {
+        "period": "1000001000002000002000001000001",
+        "n": 1000000
+      }
+    },
+    "alternative_1": {
+      "0": {
+        "period": "1000001",
+        "n": 1000000
+      },
+      "1": {
+        "period": "499975000416997680",
+        "n": 999983
+      },
+      "2": {
+        "period": "249979000705988126099904663600",
+        "n": 999983
+      }
+    },
+    "alternative_2": {
+      "0": {
+        "period": "1000001",
+        "n": 1000000
+      },
+      "1": {
+        "period": "499975000416997680",
+        "n": 999983
+      },
+      "2": {
+        "period": "249979000705988126099904663600",
+        "n": 999983
+      }
+    }
+  },
+  "fraction_period_comparison": {
+    "0": {
+      "cases": 11230,
+      "alternative_period_different": 1872,
+      "alternative_abs_lane_equal": 9358,
+      "different_after_upper_3": 0
+    },
+    "1": {
+      "cases": 11230,
+      "alternative_period_different": 60,
+      "alternative_abs_lane_equal": 9358,
+      "different_after_upper_3": 0
+    },
+    "2": {
+      "cases": 11230,
+      "alternative_period_different": 60,
+      "alternative_abs_lane_equal": 9358,
+      "different_after_upper_3": 0
+    }
+  },
+  "errors": 0
+}
